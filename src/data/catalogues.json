@@ -1,0 +1,396 @@
+{
+  "sourceFolderId": "1qYXRLGPTKlEynBgq5JMaRrHVAmBMPKeB",
+  "totalCatalogues": 35,
+  "brands": [
+    {
+      "brand": "GM",
+      "catalogues": [
+        {
+          "name": "G9 Price List May 2026",
+          "category": "Switches (price list)",
+          "brandBasis": "content",
+          "fileName": "G9 Price List May 2026.pdf",
+          "sizeBytes": 6344500,
+          "driveFileId": "12jPN1n-fhPxxhxKGEwohGXTVqysNwS1K",
+          "viewUrl": "https://drive.google.com/file/d/12jPN1n-fhPxxhxKGEwohGXTVqysNwS1K/view",
+          "downloadUrl": "https://drive.google.com/uc?export=download&id=12jPN1n-fhPxxhxKGEwohGXTVqysNwS1K"
+        },
+        {
+          "name": "FOURFIVE Price List May 2026",
+          "category": "Switches (price list)",
+          "brandBasis": "content",
+          "fileName": "FOURFIVE Price List May 2026.pdf",
+          "sizeBytes": 7821028,
+          "driveFileId": "1OvHfeJsrcwte6G5hu_kxm9eU8C08WuTA",
+          "viewUrl": "https://drive.google.com/file/d/1OvHfeJsrcwte6G5hu_kxm9eU8C08WuTA/view",
+          "downloadUrl": "https://drive.google.com/uc?export=download&id=1OvHfeJsrcwte6G5hu_kxm9eU8C08WuTA"
+        },
+        {
+          "name": "Switchgear Price List May 2026",
+          "category": "Switchgear (price list)",
+          "brandBasis": "content",
+          "fileName": "Switchgear Price List May 2026.pdf",
+          "sizeBytes": 17163036,
+          "driveFileId": "1FCnNKqdSVfSucpv6nYR0FLN6TPeMI-te",
+          "viewUrl": "https://drive.google.com/file/d/1FCnNKqdSVfSucpv6nYR0FLN6TPeMI-te/view",
+          "downloadUrl": "https://drive.google.com/uc?export=download&id=1FCnNKqdSVfSucpv6nYR0FLN6TPeMI-te"
+        },
+        {
+          "name": "GM LED Catalogue December 2024",
+          "category": "LED Lighting",
+          "brandBasis": "filename",
+          "fileName": "GM LED Catalogue December 2024.pdf",
+          "sizeBytes": 30468646,
+          "driveFileId": "1PRSTH9HNbGtbkvELdYu3YRx8vH8HQ9zg",
+          "viewUrl": "https://drive.google.com/file/d/1PRSTH9HNbGtbkvELdYu3YRx8vH8HQ9zg/view",
+          "downloadUrl": "https://drive.google.com/uc?export=download&id=1PRSTH9HNbGtbkvELdYu3YRx8vH8HQ9zg"
+        },
+        {
+          "name": "GM LED Shine Catalogue May 2023",
+          "category": "LED Lighting",
+          "brandBasis": "filename",
+          "fileName": "GM LED Shine Catalogue May 2023.pdf",
+          "sizeBytes": 36893662,
+          "driveFileId": "1G-ypUzdB5c5pEewRfTDxFTNj3SzankzH",
+          "viewUrl": "https://drive.google.com/file/d/1G-ypUzdB5c5pEewRfTDxFTNj3SzankzH/view",
+          "downloadUrl": "https://drive.google.com/uc?export=download&id=1G-ypUzdB5c5pEewRfTDxFTNj3SzankzH"
+        },
+        {
+          "name": "GM Facade Catalogue August 2023",
+          "category": "Facade",
+          "brandBasis": "filename",
+          "fileName": "GM Facade Catalogue August 2023.pdf",
+          "sizeBytes": 21938655,
+          "driveFileId": "1sKeZoRYbrIyhop0yB1nvJFSgNQ0m5iPE",
+          "viewUrl": "https://drive.google.com/file/d/1sKeZoRYbrIyhop0yB1nvJFSgNQ0m5iPE/view",
+          "downloadUrl": "https://drive.google.com/uc?export=download&id=1sKeZoRYbrIyhop0yB1nvJFSgNQ0m5iPE"
+        },
+        {
+          "name": "gm-switch",
+          "category": "Switches",
+          "brandBasis": "filename",
+          "fileName": "gm-switch.pdf",
+          "sizeBytes": 13397103,
+          "driveFileId": "1gMcZW9R8BEXhBMYWJMRTs0m4NiaiNErs",
+          "viewUrl": "https://drive.google.com/file/d/1gMcZW9R8BEXhBMYWJMRTs0m4NiaiNErs/view",
+          "downloadUrl": "https://drive.google.com/uc?export=download&id=1gMcZW9R8BEXhBMYWJMRTs0m4NiaiNErs"
+        },
+        {
+          "name": "GM Wires and Cables",
+          "category": "Wires & Cables",
+          "brandBasis": "filename",
+          "fileName": "GM Wires and Cables.pdf",
+          "sizeBytes": 6299771,
+          "driveFileId": "1MpoaWquTqqFtQUw9la4_ocLSODCFEVx6",
+          "viewUrl": "https://drive.google.com/file/d/1MpoaWquTqqFtQUw9la4_ocLSODCFEVx6/view",
+          "downloadUrl": "https://drive.google.com/uc?export=download&id=1MpoaWquTqqFtQUw9la4_ocLSODCFEVx6"
+        },
+        {
+          "name": "GM PVC PIPE AND FITTINGS",
+          "category": "PVC Pipes & Fittings",
+          "brandBasis": "filename",
+          "fileName": "GM PVC PIPE AND FITTINGS.pdf",
+          "sizeBytes": 5104564,
+          "driveFileId": "12Tr2Z7CBYvIguaRoPPhYrS5ouGN6dnwA",
+          "viewUrl": "https://drive.google.com/file/d/12Tr2Z7CBYvIguaRoPPhYrS5ouGN6dnwA/view",
+          "downloadUrl": "https://drive.google.com/uc?export=download&id=12Tr2Z7CBYvIguaRoPPhYrS5ouGN6dnwA"
+        },
+        {
+          "name": "GX Price List May 2026",
+          "category": "Price list",
+          "brandBasis": "guess",
+          "fileName": "GX Price List May 2026.pdf",
+          "sizeBytes": 6116744,
+          "driveFileId": "1S4jBGlPkascycobokGDTSxNjkrhkpEU6",
+          "viewUrl": "https://drive.google.com/file/d/1S4jBGlPkascycobokGDTSxNjkrhkpEU6/view",
+          "downloadUrl": "https://drive.google.com/uc?export=download&id=1S4jBGlPkascycobokGDTSxNjkrhkpEU6"
+        },
+        {
+          "name": "GMAGIC Price List May 2026",
+          "category": "Price list",
+          "brandBasis": "guess",
+          "fileName": "GMAGIC Price List May 2026.pdf",
+          "sizeBytes": 3548078,
+          "driveFileId": "1-esRt4dbkbj1N2p7xJ8nGnnq01zaUAF0",
+          "viewUrl": "https://drive.google.com/file/d/1-esRt4dbkbj1N2p7xJ8nGnnq01zaUAF0/view",
+          "downloadUrl": "https://drive.google.com/uc?export=download&id=1-esRt4dbkbj1N2p7xJ8nGnnq01zaUAF0"
+        },
+        {
+          "name": "G Home",
+          "category": "Uncategorised",
+          "brandBasis": "guess",
+          "fileName": "G Home.pdf",
+          "sizeBytes": 3439437,
+          "driveFileId": "1IohccehDVDwR5TsNzGMxQk2ZTZE4lC5p",
+          "viewUrl": "https://drive.google.com/file/d/1IohccehDVDwR5TsNzGMxQk2ZTZE4lC5p/view",
+          "downloadUrl": "https://drive.google.com/uc?export=download&id=1IohccehDVDwR5TsNzGMxQk2ZTZE4lC5p"
+        },
+        {
+          "name": "G HOME LED",
+          "category": "LED Lighting",
+          "brandBasis": "guess",
+          "fileName": "G HOME LED.pdf",
+          "sizeBytes": 3898403,
+          "driveFileId": "1tbCEGCm3KryDJ1J_JLMxNqvwY-aJV2o3",
+          "viewUrl": "https://drive.google.com/file/d/1tbCEGCm3KryDJ1J_JLMxNqvwY-aJV2o3/view",
+          "downloadUrl": "https://drive.google.com/uc?export=download&id=1tbCEGCm3KryDJ1J_JLMxNqvwY-aJV2o3"
+        },
+        {
+          "name": "G Era",
+          "category": "Uncategorised",
+          "brandBasis": "guess",
+          "fileName": "G Era.pdf",
+          "sizeBytes": 4149665,
+          "driveFileId": "1b5VHsXxXCN5xSezmtdywC4V3Uir0PW7j",
+          "viewUrl": "https://drive.google.com/file/d/1b5VHsXxXCN5xSezmtdywC4V3Uir0PW7j/view",
+          "downloadUrl": "https://drive.google.com/uc?export=download&id=1b5VHsXxXCN5xSezmtdywC4V3Uir0PW7j"
+        },
+        {
+          "name": "G PLUS PRODUCTS",
+          "category": "Uncategorised",
+          "brandBasis": "guess",
+          "fileName": "G PLUS PRODUCTS.pdf",
+          "sizeBytes": 8066228,
+          "driveFileId": "1NRVeJv7sECBvRWoeKuDY-pNrE89TUpHD",
+          "viewUrl": "https://drive.google.com/file/d/1NRVeJv7sECBvRWoeKuDY-pNrE89TUpHD/view",
+          "downloadUrl": "https://drive.google.com/uc?export=download&id=1NRVeJv7sECBvRWoeKuDY-pNrE89TUpHD"
+        },
+        {
+          "name": "G-Bus",
+          "category": "Uncategorised",
+          "brandBasis": "guess",
+          "fileName": "G-Bus.pdf",
+          "sizeBytes": 5270068,
+          "driveFileId": "1fYe-ccALMdBmtg7Bv1hknWOj7wTUx3vc",
+          "viewUrl": "https://drive.google.com/file/d/1fYe-ccALMdBmtg7Bv1hknWOj7wTUx3vc/view",
+          "downloadUrl": "https://drive.google.com/uc?export=download&id=1fYe-ccALMdBmtg7Bv1hknWOj7wTUx3vc"
+        }
+      ]
+    },
+    {
+      "brand": "Polycab",
+      "catalogues": [
+        {
+          "name": "b2b-all-products-catalogue",
+          "category": "All Products",
+          "brandBasis": "content",
+          "fileName": "b2b-all-products-catalogue.pdf",
+          "sizeBytes": 30862925,
+          "driveFileId": "1A1iPOSW9xz36M0t2AtThWAHKRoGuofOD",
+          "viewUrl": "https://drive.google.com/file/d/1A1iPOSW9xz36M0t2AtThWAHKRoGuofOD/view",
+          "downloadUrl": "https://drive.google.com/uc?export=download&id=1A1iPOSW9xz36M0t2AtThWAHKRoGuofOD"
+        },
+        {
+          "name": "swg-portfolio-catalogue-1",
+          "category": "Switchgear",
+          "brandBasis": "content",
+          "fileName": "swg-portfolio-catalogue-1.pdf",
+          "sizeBytes": 3298906,
+          "driveFileId": "1VyEfOzNsdtUZsvKfCKjQJZg0VGTrBO2y",
+          "viewUrl": "https://drive.google.com/file/d/1VyEfOzNsdtUZsvKfCKjQJZg0VGTrBO2y/view",
+          "downloadUrl": "https://drive.google.com/uc?export=download&id=1VyEfOzNsdtUZsvKfCKjQJZg0VGTrBO2y"
+        },
+        {
+          "name": "house-wires-catalogue-with-suprema-march-25",
+          "category": "Wires & Cables",
+          "brandBasis": "content",
+          "fileName": "house-wires-catalogue-with-suprema-march-25.pdf",
+          "sizeBytes": 12733921,
+          "driveFileId": "1-GojMW6ri5b2uqlbA1k8Uo2z3VUx71Ai",
+          "viewUrl": "https://drive.google.com/file/d/1-GojMW6ri5b2uqlbA1k8Uo2z3VUx71Ai/view",
+          "downloadUrl": "https://drive.google.com/uc?export=download&id=1-GojMW6ri5b2uqlbA1k8Uo2z3VUx71Ai"
+        },
+        {
+          "name": "uninyvin-cable-compressed",
+          "category": "Wires & Cables",
+          "brandBasis": "content",
+          "fileName": "uninyvin-cable-compressed.pdf",
+          "sizeBytes": 9248997,
+          "driveFileId": "1bJXVHmJ4oVWXahRoDduKqWOLAy1PBdov",
+          "viewUrl": "https://drive.google.com/file/d/1bJXVHmJ4oVWXahRoDduKqWOLAy1PBdov/view",
+          "downloadUrl": "https://drive.google.com/uc?export=download&id=1bJXVHmJ4oVWXahRoDduKqWOLAy1PBdov"
+        },
+        {
+          "name": "polycab-fans-catalogue",
+          "category": "Fans",
+          "brandBasis": "filename",
+          "fileName": "polycab-fans-catalogue.pdf",
+          "sizeBytes": 21283335,
+          "driveFileId": "1LxoMCbI630GjTzw_gmhszwcnNRVswQS5",
+          "viewUrl": "https://drive.google.com/file/d/1LxoMCbI630GjTzw_gmhszwcnNRVswQS5/view",
+          "downloadUrl": "https://drive.google.com/uc?export=download&id=1LxoMCbI630GjTzw_gmhszwcnNRVswQS5"
+        }
+      ]
+    },
+    {
+      "brand": "Schneider Electric",
+      "catalogues": [
+        {
+          "name": "362426461",
+          "category": "Wiring Devices",
+          "brandBasis": "content",
+          "fileName": "362426461.pdf",
+          "sizeBytes": 7760262,
+          "driveFileId": "1x4qFW4xozFjJj1hhNoPe0VpGQRyx_fCd",
+          "viewUrl": "https://drive.google.com/file/d/1x4qFW4xozFjJj1hhNoPe0VpGQRyx_fCd/view",
+          "downloadUrl": "https://drive.google.com/uc?export=download&id=1x4qFW4xozFjJj1hhNoPe0VpGQRyx_fCd"
+        },
+        {
+          "name": "LVPED211021EN",
+          "category": "Circuit Breakers",
+          "brandBasis": "content",
+          "fileName": "LVPED211021EN.pdf",
+          "sizeBytes": 41675826,
+          "driveFileId": "1hMWfXf7kRjbxemxyKK_kq9fevi-QO3gW",
+          "viewUrl": "https://drive.google.com/file/d/1hMWfXf7kRjbxemxyKK_kq9fevi-QO3gW/view",
+          "downloadUrl": "https://drive.google.com/uc?export=download&id=1hMWfXf7kRjbxemxyKK_kq9fevi-QO3gW"
+        },
+        {
+          "name": "Schneider Price list-Project_FD & WD_Pricelist",
+          "category": "Price list",
+          "brandBasis": "filename",
+          "fileName": "Schneider Price list-Project_FD & WD_Pricelist.pdf",
+          "sizeBytes": 7414003,
+          "driveFileId": "1Y8bn2NeKVhytqo3bVGh8witpAZw7S5zL",
+          "viewUrl": "https://drive.google.com/file/d/1Y8bn2NeKVhytqo3bVGh8witpAZw7S5zL/view",
+          "downloadUrl": "https://drive.google.com/uc?export=download&id=1Y8bn2NeKVhytqo3bVGh8witpAZw7S5zL"
+        }
+      ]
+    },
+    {
+      "brand": "ABB",
+      "catalogues": [
+        {
+          "name": "Electrification India Price list Jan 2022",
+          "category": "Electrification (price list)",
+          "brandBasis": "content",
+          "fileName": "Electrification India Price list Jan 2022.pdf",
+          "sizeBytes": 38897097,
+          "driveFileId": "1CuvUavDQbS3i6oHczK82lEoZyolGUm0K",
+          "viewUrl": "https://drive.google.com/file/d/1CuvUavDQbS3i6oHczK82lEoZyolGUm0K/view",
+          "downloadUrl": "https://drive.google.com/uc?export=download&id=1CuvUavDQbS3i6oHczK82lEoZyolGUm0K"
+        }
+      ]
+    },
+    {
+      "brand": "Havells Crabtree",
+      "catalogues": [
+        {
+          "name": "Catalogue_Havells_Crabtree_Buspro_Automation",
+          "category": "Automation",
+          "brandBasis": "filename",
+          "fileName": "Catalogue_Havells_Crabtree_Buspro_Automation.pdf",
+          "sizeBytes": 5503853,
+          "driveFileId": "1dvTpiUiXJxydqDHEtY_hHZtSrh-PJFZP",
+          "viewUrl": "https://drive.google.com/file/d/1dvTpiUiXJxydqDHEtY_hHZtSrh-PJFZP/view",
+          "downloadUrl": "https://drive.google.com/uc?export=download&id=1dvTpiUiXJxydqDHEtY_hHZtSrh-PJFZP"
+        },
+        {
+          "name": "Catalogue_Havells_Crabtree_Apogee",
+          "category": "Switches",
+          "brandBasis": "filename",
+          "fileName": "Catalogue_Havells_Crabtree_Apogee.pdf",
+          "sizeBytes": 5026472,
+          "driveFileId": "1PnWQek68vHJKDwcxELkdLT9M5l_O0dRO",
+          "viewUrl": "https://drive.google.com/file/d/1PnWQek68vHJKDwcxELkdLT9M5l_O0dRO/view",
+          "downloadUrl": "https://drive.google.com/uc?export=download&id=1PnWQek68vHJKDwcxELkdLT9M5l_O0dRO"
+        },
+        {
+          "name": "Catalogue_Havells_Crabtree_Switches",
+          "category": "Switches",
+          "brandBasis": "filename",
+          "fileName": "Catalogue_Havells_Crabtree_Switches.pdf",
+          "sizeBytes": 13113673,
+          "driveFileId": "15uTud8HOGBJfxqGA0nelpHix2Fn7Ltxw",
+          "viewUrl": "https://drive.google.com/file/d/15uTud8HOGBJfxqGA0nelpHix2Fn7Ltxw/view",
+          "downloadUrl": "https://drive.google.com/uc?export=download&id=15uTud8HOGBJfxqGA0nelpHix2Fn7Ltxw"
+        }
+      ]
+    },
+    {
+      "brand": "Anchor",
+      "catalogues": [
+        {
+          "name": "Anchor-Catalogue",
+          "category": "Uncategorised",
+          "brandBasis": "filename",
+          "fileName": "Anchor-Catalogue.pdf",
+          "sizeBytes": 8737642,
+          "driveFileId": "13fpJmK2DAuU_kGuk1Wp_3p8UVms5m26U",
+          "viewUrl": "https://drive.google.com/file/d/13fpJmK2DAuU_kGuk1Wp_3p8UVms5m26U/view",
+          "downloadUrl": "https://drive.google.com/uc?export=download&id=13fpJmK2DAuU_kGuk1Wp_3p8UVms5m26U"
+        }
+      ]
+    },
+    {
+      "brand": "Lisha",
+      "catalogues": [
+        {
+          "name": "lisha-platina-series-switches",
+          "category": "Switches",
+          "brandBasis": "filename",
+          "fileName": "lisha-platina-series-switches.pdf",
+          "sizeBytes": 7617479,
+          "driveFileId": "1WJ35xWHu7v9bIK1tSEVzo0CpqNnA63R5",
+          "viewUrl": "https://drive.google.com/file/d/1WJ35xWHu7v9bIK1tSEVzo0CpqNnA63R5/view",
+          "downloadUrl": "https://drive.google.com/uc?export=download&id=1WJ35xWHu7v9bIK1tSEVzo0CpqNnA63R5"
+        }
+      ]
+    },
+    {
+      "brand": "Unsorted",
+      "catalogues": [
+        {
+          "name": "Fan Catalouge 2025 Single Page_Web",
+          "category": "Fans",
+          "brandBasis": "guess",
+          "fileName": "Fan Catalouge 2025 Single Page_Web.pdf",
+          "sizeBytes": 66983116,
+          "driveFileId": "1DAUZp2zFLebXIsDHpnSZsNYbd3dfy0yl",
+          "viewUrl": "https://drive.google.com/file/d/1DAUZp2zFLebXIsDHpnSZsNYbd3dfy0yl/view",
+          "downloadUrl": "https://drive.google.com/uc?export=download&id=1DAUZp2zFLebXIsDHpnSZsNYbd3dfy0yl"
+        },
+        {
+          "name": "led-digital-catalogue-2026",
+          "category": "LED Lighting",
+          "brandBasis": "guess",
+          "fileName": "led-digital-catalogue-2026.pdf",
+          "sizeBytes": 37920100,
+          "driveFileId": "1eiKpY1aWHH2o1ZZlSgKMlQRKmVBQfbmc",
+          "viewUrl": "https://drive.google.com/file/d/1eiKpY1aWHH2o1ZZlSgKMlQRKmVBQfbmc/view",
+          "downloadUrl": "https://drive.google.com/uc?export=download&id=1eiKpY1aWHH2o1ZZlSgKMlQRKmVBQfbmc"
+        },
+        {
+          "name": "housewire-catalogue",
+          "category": "Wires & Cables",
+          "brandBasis": "guess",
+          "fileName": "housewire-catalogue.pdf",
+          "sizeBytes": 7944981,
+          "driveFileId": "1HffdPtxO5GQVpeaC9OElU_WRb5Q1uCEi",
+          "viewUrl": "https://drive.google.com/file/d/1HffdPtxO5GQVpeaC9OElU_WRb5Q1uCEi/view",
+          "downloadUrl": "https://drive.google.com/uc?export=download&id=1HffdPtxO5GQVpeaC9OElU_WRb5Q1uCEi"
+        },
+        {
+          "name": "Catalogue_REO_Range",
+          "category": "Uncategorised",
+          "brandBasis": "guess",
+          "fileName": "Catalogue_REO_Range.pdf",
+          "sizeBytes": 11318683,
+          "driveFileId": "1tM1tc4bdyIYzPQC5_-vN5IuNNmetRPbU",
+          "viewUrl": "https://drive.google.com/file/d/1tM1tc4bdyIYzPQC5_-vN5IuNNmetRPbU/view",
+          "downloadUrl": "https://drive.google.com/uc?export=download&id=1tM1tc4bdyIYzPQC5_-vN5IuNNmetRPbU"
+        },
+        {
+          "name": "REO_Wire",
+          "category": "Wires & Cables",
+          "brandBasis": "guess",
+          "fileName": "REO_Wire.pdf",
+          "sizeBytes": 732324,
+          "driveFileId": "1H4lAQaElNSQLl_vh0Nkp56cH3eIkAwhO",
+          "viewUrl": "https://drive.google.com/file/d/1H4lAQaElNSQLl_vh0Nkp56cH3eIkAwhO/view",
+          "downloadUrl": "https://drive.google.com/uc?export=download&id=1H4lAQaElNSQLl_vh0Nkp56cH3eIkAwhO"
+        }
+      ]
+    }
+  ]
+}
