@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { Search, ShoppingCart, User, LogOut } from 'lucide-react'
 import Logo from './Logo'
+import DesktopNav, { MobileMenu } from './NavMenu'
 import LocationPicker from './LocationPicker'
 import { useCart } from '../context/CartContext'
 import { useAuth } from '../context/AuthContext'
@@ -19,18 +20,20 @@ export default function Navbar() {
 
   return (
     <header className="sticky top-0 z-40 border-b border-slate-200 bg-white">
-      <div className="mx-auto flex max-w-[1280px] items-center gap-3 px-4 py-3 md:gap-5">
+      <div className="mx-auto flex max-w-[1280px] flex-wrap items-center gap-x-2 gap-y-2 px-3 py-2.5 sm:px-4 md:flex-nowrap md:gap-5 md:py-3">
+        <MobileMenu />
         <Logo />
         <div className="hidden md:block"><LocationPicker /></div>
-        <form onSubmit={submit} className="relative flex-1">
+        <div className="ml-auto md:hidden" />
+        <form onSubmit={submit} className="relative order-last w-full md:order-none md:w-auto md:flex-1">
           <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" size={18} />
           <input
             value={q}
             onChange={(e) => setQ(e.target.value)}
-            placeholder="Search switches, MCBs, 2.5 sq mm copper wire..."
-            className="input rounded-r-none pl-10"
+            placeholder="Search switches, MCBs, wires..."
+            className="input rounded-r-none pl-10 pr-24"
           />
-          <button className="absolute right-0 top-0 h-full rounded-r-lg bg-navy px-5 font-semibold text-white">Search</button>
+          <button className="absolute right-0 top-0 h-full rounded-r-lg bg-navy px-4 font-semibold text-white sm:px-5">Search</button>
         </form>
         {user ? (
           <div className="flex items-center gap-2">
@@ -48,11 +51,12 @@ export default function Navbar() {
             <User size={16} /> <span className="hidden sm:inline">Login</span>
           </Link>
         )}
-        <Link to="/cart" aria-label="Cart" className="flex items-center gap-2 rounded-lg bg-navy px-4 py-2 font-semibold text-white hover:bg-navy-700">
+        <Link to="/cart" aria-label="Cart" className="flex items-center gap-2 rounded-lg bg-navy px-3 py-2 font-semibold text-white hover:bg-navy-700 sm:px-4">
           <ShoppingCart size={18} /> <span className="hidden sm:inline">Cart</span>
           <span className="grid h-5 min-w-5 place-items-center rounded-full bg-brand px-1 text-xs font-bold">{count}</span>
         </Link>
       </div>
+      <DesktopNav />
       <div className="border-t border-slate-100 px-4 py-2 md:hidden"><LocationPicker /></div>
     </header>
   )

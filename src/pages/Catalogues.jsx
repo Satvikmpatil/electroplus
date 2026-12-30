@@ -58,9 +58,9 @@ export default function Catalogues() {
           <h2 className="mb-3 font-display text-xl font-bold text-navy">
             {g.brand === 'Unsorted' ? 'Other brands' : g.brand} <span className="text-sm font-normal text-slate-400">({g.items.length})</span>
           </h2>
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {g.items.map((c) => (
-              <div key={c.driveFileId} className="card flex flex-col p-4">
+              <div key={c.driveFileId} className="card flex min-w-0 flex-col p-4">
                 <div className="flex items-start gap-3">
                   <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-navy-50 text-navy"><FileText size={20} /></span>
                   <div className="min-w-0">

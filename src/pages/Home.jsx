@@ -1,12 +1,19 @@
 import { Link } from 'react-router-dom'
-import { ArrowRight, Package, MapPin } from 'lucide-react'
+import { ArrowRight, Package, MapPin, ShieldCheck, Store, Truck, Headphones } from 'lucide-react'
 import CategoryRow from '../components/CategoryRow'
-import TrustStrip from '../components/TrustStrip'
 import PromoBanner from '../components/PromoBanner'
 import HowItWorks from '../components/HowItWorks'
 import Testimonials from '../components/Testimonials'
+import TopCategories from '../components/TopCategories'
 import BrandRow from '../components/BrandRow'
 import FeaturedProducts from '../components/FeaturedProducts'
+
+const features = [
+  [ShieldCheck, '100% Genuine', 'Products'],
+  [Store, 'Direct from', 'Wholesalers'],
+  [Truck, 'Fast Delivery', 'across North Karnataka'],
+  [Headphones, 'Dedicated', 'Customer Support'],
+]
 
 export default function Home() {
   return (
@@ -31,6 +38,14 @@ export default function Home() {
               <Package size={18} /> Get a Bulk Order
             </Link>
           </div>
+          <div className="mt-8 grid grid-cols-2 gap-x-4 gap-y-4 border-t border-white/15 pt-6 sm:grid-cols-4">
+            {features.map(([Icon, a, b]) => (
+              <div key={a} className="flex items-center gap-2.5">
+                <Icon size={26} className="shrink-0 text-brand" />
+                <p className="text-xs leading-tight text-blue-100"><b className="block text-sm text-white">{a}</b>{b}</p>
+              </div>
+            ))}
+          </div>
         </div>
         <img
           src="/images/hero.jpg"
@@ -40,9 +55,9 @@ export default function Home() {
       </div>
     </section>
     <CategoryRow />
-    <TrustStrip />
     <div className="h-10" />
-    <FeaturedProducts />
+    <TopCategories />
+      <FeaturedProducts />
     <PromoBanner />
     <BrandRow />
     <HowItWorks />

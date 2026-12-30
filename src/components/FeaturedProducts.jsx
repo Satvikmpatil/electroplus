@@ -12,7 +12,7 @@ export default function FeaturedProducts() {
         </div>
         <Link to="/products" className="text-sm font-semibold text-navy hover:text-brand">Browse all products</Link>
       </div>
-      <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">
         {['GM', 'Havells', 'Schneider', 'Lisha'].map((b) => products.find((p) => p.brand === b && p.hasPhoto)).filter(Boolean).map((p) => <ProductCard key={p.id} p={p} />)}
       </div>
     </section>
