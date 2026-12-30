@@ -69,7 +69,7 @@ export default function Login() {
         <h1 className="font-display text-4xl font-extrabold leading-tight text-navy">Wholesale electricals, delivered to North Karnataka.</h1>
         <p className="mt-3 text-slate-600">Create a free customer account to order at wholesale prices, track deliveries and request bulk quotes.</p>
         <ul className="mt-6 space-y-4">
-          {[[BadgePercent, 'Save up to 38% vs retail MRP'], [ShieldCheck, '100% genuine products with GST invoice'], [Truck, 'Direct dispatch from verified wholesalers']].map(([Icon, t]) => (
+          {[[BadgePercent, 'Wholesale pricing on bulk orders'], [ShieldCheck, '100% genuine products with GST invoice'], [Truck, 'Direct dispatch from verified wholesalers']].map(([Icon, t]) => (
             <li key={t} className="flex items-center gap-3 text-navy"><span className="grid h-10 w-10 place-items-center rounded-full bg-navy-100"><Icon size={20} /></span>{t}</li>
           ))}
         </ul>

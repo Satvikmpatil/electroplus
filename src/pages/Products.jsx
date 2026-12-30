@@ -1,16 +1,19 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { SlidersHorizontal, X } from 'lucide-react'
-import { categories, products, brands, savePct } from '../data/products'
+import { categories, products, brands } from '../data/products'
 import ProductCard from '../components/ProductCard'
 
-const DEFAULT = { brands: [], maxPrice: 5000, minDiscount: 0, inStock: false, bulkReady: false }
+const MAX = Math.ceil(Math.max(...products.map((p) => p.price)) / 1000) * 1000
+const PAGE = 48
+const DEFAULT = { brands: [], maxPrice: MAX, photoOnly: false }
 
 export default function Products() {
   const [params, setParams] = useSearchParams()
   const [sort, setSort] = useState('relevance')
   const [f, setF] = useState(DEFAULT)
   const [drawer, setDrawer] = useState(false)
+  const [shown, setShown] = useState(PAGE)
   const cat = params.get('category') || ''
   const q = (params.get('q') || '').toLowerCase()
   const upd = (patch) => setF((s) => ({ ...s, ...patch }))
@@ -18,15 +21,14 @@ export default function Products() {
   const list = useMemo(() => {
     const r = products.filter((p) =>
       (!cat || p.category === cat) &&
-      (!q || `${p.name} ${p.brand}`.toLowerCase().includes(q)) &&
+      (!q || `${p.name} ${p.brand} ${p.code}`.toLowerCase().includes(q)) &&
       (!f.brands.length || f.brands.includes(p.brand)) &&
       p.price <= f.maxPrice &&
-      savePct(p) >= f.minDiscount &&
-      (!f.inStock || p.stock > 0) &&
-      (!f.bulkReady || p.bulkReady))
-    const by = { low: (a, b) => a.price - b.price, high: (a, b) => b.price - a.price, save: (a, b) => savePct(b) - savePct(a), rating: (a, b) => b.rating - a.rating }[sort]
+      (!f.photoOnly || p.hasPhoto))
+    const by = { low: (a, b) => a.price - b.price, high: (a, b) => b.price - a.price }[sort]
     return by ? [...r].sort(by) : r
   }, [cat, q, sort, f])
+  useEffect(() => setShown(PAGE), [cat, q, sort, f])
 
   const setCat = (id) => {
     const n = new URLSearchParams(params)
@@ -34,7 +36,7 @@ export default function Products() {
     setParams(n)
   }
   const toggleBrand = (b) => upd({ brands: f.brands.includes(b) ? f.brands.filter((x) => x !== b) : [...f.brands, b] })
-  const activeCount = f.brands.length + (f.maxPrice < 5000) + (f.minDiscount > 0) + f.inStock + f.bulkReady
+  const activeCount = f.brands.length + (f.maxPrice < MAX) + f.photoOnly
   const catName = categories.find((c) => c.id === cat)?.name
 
   const group = (title, body) => <div><h3 className="mb-2 font-semibold text-navy">{title}</h3>{body}</div>
@@ -43,14 +45,8 @@ export default function Products() {
       {group('Brand', <div className="space-y-1 text-sm">{brands.map((b) => (
         <label key={b} className="flex items-center gap-2"><input type="checkbox" checked={f.brands.includes(b)} onChange={() => toggleBrand(b)} /> {b}</label>
       ))}</div>)}
-      {group(`Max price: ₹${f.maxPrice.toLocaleString('en-IN')}`, <input type="range" min="100" max="5000" step="100" value={f.maxPrice} onChange={(e) => upd({ maxPrice: +e.target.value })} className="w-full accent-orange-500" />)}
-      {group('Discount vs retail', <div className="text-sm">{[0, 20, 25, 30].map((v) => (
-        <label key={v} className="flex items-center gap-2 py-0.5"><input type="radio" name="disc" checked={f.minDiscount === v} onChange={() => upd({ minDiscount: v })} /> {v ? `${v}% or more` : 'Any'}</label>
-      ))}</div>)}
-      {group('Availability', <div className="space-y-1 text-sm">
-        <label className="flex items-center gap-2"><input type="checkbox" checked={f.inStock} onChange={(e) => upd({ inStock: e.target.checked })} /> In stock only</label>
-        <label className="flex items-center gap-2"><input type="checkbox" checked={f.bulkReady} onChange={(e) => upd({ bulkReady: e.target.checked })} /> Bulk ready (slab pricing)</label>
-      </div>)}
+      {group(`Max price: ₹${f.maxPrice.toLocaleString('en-IN')}`, <input type="range" min="100" max={MAX} step="100" value={f.maxPrice} onChange={(e) => upd({ maxPrice: +e.target.value })} className="w-full accent-orange-500" />)}
+      {group('Show', <label className="flex items-center gap-2 text-sm"><input type="checkbox" checked={f.photoOnly} onChange={(e) => upd({ photoOnly: e.target.checked })} /> Products with photos only</label>)}
       <button onClick={() => setF(DEFAULT)} className="btn-outline w-full">Reset filters</button>
     </div>
   )
@@ -60,7 +56,7 @@ export default function Products() {
   return (
     <div className="mx-auto max-w-[1280px] px-4 py-8">
       <h1 className="font-display text-3xl font-extrabold text-navy">{q ? `Results for "${q}"` : catName || 'All Products'}</h1>
-      <p className="text-sm text-slate-500">Direct wholesale prices. Savings shown vs. average retail MRP.</p>
+      <p className="text-sm text-slate-500">Prices are catalogue list prices (MRP). Ask for a bulk quote for wholesale rates.</p>
 
       <div className="mt-5 flex gap-2 overflow-x-auto pb-1">
         <button onClick={() => setCat('')} className={pill(!cat)}>All</button>
@@ -77,15 +73,14 @@ export default function Products() {
               <option value="relevance">Sort: Relevance</option>
               <option value="low">Price: Low to High</option>
               <option value="high">Price: High to Low</option>
-              <option value="save">Highest savings</option>
-              <option value="rating">Top rated</option>
             </select>
           </div>
           {list.length ? (
-            <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">{list.map((p) => <ProductCard key={p.id} p={p} />)}</div>
+            <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">{list.slice(0, shown).map((p) => <ProductCard key={p.id} p={p} />)}</div>
           ) : (
             <p className="card p-8 text-center text-slate-500">No products match. <button className="font-semibold text-brand" onClick={() => setF(DEFAULT)}>Reset filters</button></p>
           )}
+          {list.length > shown && <button onClick={() => setShown((n) => n + PAGE)} className="btn-outline mx-auto mt-8 flex">Show more ({list.length - shown} left)</button>}
         </div>
       </div>
 

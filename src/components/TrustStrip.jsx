@@ -3,7 +3,7 @@ import { ShieldCheck, Warehouse, BadgePercent, Truck } from 'lucide-react'
 const items = [
   { icon: ShieldCheck, title: 'Genuine Products', desc: '100% authentic with brand warranty' },
   { icon: Warehouse, title: 'Direct from Wholesalers', desc: 'No middlemen, no retailer markup' },
-  { icon: BadgePercent, title: 'Best Prices', desc: 'Save 22% to 38% vs retail MRP' },
+  { icon: BadgePercent, title: 'Best Prices', desc: 'Bulk quotes on every product' },
   { icon: Truck, title: 'Delivery to Your City', desc: 'Doorstep delivery across North Karnataka' },
 ]
 

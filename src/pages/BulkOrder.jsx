@@ -258,7 +258,7 @@ export default function BulkOrder() {
           </div>
           <div className="card divide-y divide-slate-100 p-5 text-sm">
             <p className="flex items-start gap-3 pb-3"><Clock size={18} className="mt-0.5 shrink-0 text-brand" /> <span>Quote in <b className="text-navy">2 hours</b> during business hours</span></p>
-            <p className="flex items-start gap-3 py-3"><BadgePercent size={18} className="mt-0.5 shrink-0 text-brand" /> <span>Wholesale slab pricing, up to 38% below retail</span></p>
+            <p className="flex items-start gap-3 py-3"><BadgePercent size={18} className="mt-0.5 shrink-0 text-brand" /> <span>Wholesale slab pricing on bulk quantities</span></p>
             <p className="flex items-start gap-3 pt-3"><MapPin size={18} className="mt-0.5 shrink-0 text-brand" /> <span>Direct delivery across North Karnataka</span></p>
           </div>
         </aside>

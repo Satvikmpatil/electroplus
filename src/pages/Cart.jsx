@@ -64,10 +64,10 @@ export default function Cart() {
               <div key={p.id} className="card flex gap-4 p-4">
                 <img src={p.image} alt={p.name} className="h-24 w-24 shrink-0 rounded-lg bg-navy-50 object-contain mix-blend-multiply sm:h-28 sm:w-28" />
                 <div className="min-w-0 flex-1">
-                  <p className="text-xs text-slate-500">{p.brand} · {p.warranty}-Yr Warranty</p>
-                  <h3 className="font-semibold text-navy">{p.name}</h3>
+                  <p className="text-xs text-slate-500">{p.brand}</p>
+                  <h3 className="font-semibold text-navy"><Link to={`/product/${p.id}`} className="hover:text-brand">{p.name}</Link></h3>
                   <p className="mt-1 text-sm">
-                    <b className="text-navy">{inr(unit)}</b> each <span className="text-xs text-slate-400 line-through">{inr(p.retail)}</span>
+                    <b className="text-navy">{inr(unit)}</b> each {p.retail > unit && <span className="text-xs text-slate-400 line-through">{inr(p.retail)}</span>}
                     {unit < p.price && <span className="ml-2 chip bg-success-container text-success">Bulk price applied</span>}
                   </p>
                   {slab && (
@@ -83,7 +83,7 @@ export default function Cart() {
                 </div>
                 <div className="text-right">
                   <p className="font-display text-lg font-extrabold text-navy">{inr(unit * qty)}</p>
-                  <p className="text-xs text-slate-400 line-through">{inr(p.retail * qty)}</p>
+                  {p.retail > unit && <p className="text-xs text-slate-400 line-through">{inr(p.retail * qty)}</p>}
                 </div>
               </div>
             )
@@ -93,11 +93,13 @@ export default function Cart() {
         <aside className="space-y-4 lg:sticky lg:top-24 lg:h-fit">
           <div className="card space-y-3 p-5">
             <h2 className="font-display text-lg font-bold text-navy">Order summary</h2>
-            <div className="flex justify-between text-sm"><span>Retail value (MRP)</span><span className="text-slate-400 line-through">{inr(retailTotal)}</span></div>
-            <div className="flex justify-between text-sm font-medium text-success"><span>Wholesale savings</span><span>−{inr(savings)}</span></div>
+            {savings > 0 && <>
+              <div className="flex justify-between text-sm"><span>Retail value (MRP)</span><span className="text-slate-400 line-through">{inr(retailTotal)}</span></div>
+              <div className="flex justify-between text-sm font-medium text-success"><span>Wholesale savings</span><span>−{inr(savings)}</span></div>
+            </>}
             <div className="flex justify-between text-sm"><span>Delivery</span><span>{delivery ? inr(delivery) : 'FREE'}</span></div>
             <div className="flex justify-between border-t pt-3 font-display text-xl font-extrabold text-navy"><span>Total</span><span>{inr(grand)}</span></div>
-            <p className="rounded-lg bg-success-container p-2 text-center text-xs font-semibold text-success">You are saving {inr(savings)} on this order</p>
+            {savings > 0 && <p className="rounded-lg bg-success-container p-2 text-center text-xs font-semibold text-success">You are saving {inr(savings)} on this order</p>}
             <Link to="/checkout" className="btn-primary w-full py-3">Proceed to Checkout <ArrowRight size={18} /></Link>
           </div>
 

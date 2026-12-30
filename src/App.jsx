@@ -6,6 +6,7 @@ import Login from './pages/Login'
 import BulkOrder from './pages/BulkOrder'
 import Cart from './pages/Cart'
 import Quotes from './pages/Quotes'
+import ProductDetail from './pages/ProductDetail'
 import Catalogues from './pages/Catalogues'
 
 // Layout only for now. Pages get added back one by one.
@@ -18,6 +19,7 @@ export default function App() {
         <Route path="quotes" element={<Quotes />} />
         <Route path="bulk-quote" element={<BulkOrder />} />
         <Route path="catalogues" element={<Catalogues />} />
+        <Route path="product/:id" element={<ProductDetail />} />
         <Route path="login" element={<Login />} />
         <Route path="products" element={<Products />} />
         <Route path="*" element={null} />
