@@ -5,6 +5,7 @@ import { QUOTE_HOURS } from '../data/bulk'
 import Navbar from './Navbar'
 import Footer from './Footer'
 import WhatsAppButton from './WhatsAppButton'
+import InstallAppButton from './InstallAppButton'
 
 const NO_BAR = ['/bulk-quote', '/cart', '/login']
 
@@ -21,7 +22,11 @@ export default function Layout() {
       </main>
       <Footer />
       {/* Phones: the bulk quote is always one tap away (hidden where it would repeat the page's own action). */}
-      <WhatsAppButton raised={bar} />
+      {/* Install app and WhatsApp, stacked bottom-right; lifted above the phone's quote bar. */}
+      <div className={`fixed right-4 z-40 flex flex-col items-end gap-3 sm:right-6 lg:bottom-6 ${bar ? 'bottom-[5.25rem]' : 'bottom-5'}`}>
+        <InstallAppButton />
+        <WhatsAppButton />
+      </div>
       {bar && (
         <>
           <div className="h-16 lg:hidden" />

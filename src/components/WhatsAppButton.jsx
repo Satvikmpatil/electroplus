@@ -11,8 +11,8 @@ export function WhatsAppIcon({ size = 28, className = '' }) {
   )
 }
 
-// Floating chat button. `raised` lifts it above the phone's bottom quote bar.
-export default function WhatsAppButton({ raised }) {
+// Floating chat button. Layout places it in the bottom-right corner.
+export default function WhatsAppButton() {
   return (
     <a
       href={whatsappLink('Hi SocketKart, I need a quotation for electrical items.')}
@@ -20,7 +20,7 @@ export default function WhatsAppButton({ raised }) {
       rel="noreferrer"
       aria-label="Chat with us on WhatsApp"
       title="Chat with us on WhatsApp"
-      className={`fixed right-4 z-40 grid h-14 w-14 place-items-center rounded-full bg-[#25D366] text-white shadow-lg shadow-black/20 transition hover:scale-105 hover:bg-[#1ebe5b] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#25D366] sm:right-6 lg:bottom-6 ${raised ? 'bottom-[5.25rem]' : 'bottom-5'}`}
+      className="grid h-14 w-14 place-items-center rounded-full bg-[#25D366] text-white shadow-lg shadow-black/20 transition hover:scale-105 hover:bg-[#1ebe5b] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#25D366]"
     >
       <WhatsAppIcon size={30} />
     </a>
