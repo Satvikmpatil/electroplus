@@ -261,14 +261,13 @@ export const CATALOG = [
 export const CATALOG_CATEGORIES = CATALOG.map(({ id, name }) => ({ id, name }))
 export const CATALOG_OPTION_SETS = CATALOG.flatMap((c) => c.groups.map((g) => g.options))
 export const slug = (s) => s.toLowerCase().replace(/[^a-z0-9]/g, '')
-// Only these have a checked photo in public/images/catalog; the rest show the placeholder.
-const PHOTOS = new Set([
-  'el-sg-01-legrand', 'el-sg-01-schneider', 'el-sg-01-havells', 'el-sg-01-lt', 'el-sg-01-siemens',
-  'el-sg-01-abb', 'el-sg-01-anchor', 'el-sg-01-polycab', 'el-sg-02-legrand', 'el-fn-01-crompton',
+// Every product has a checked photo in public/images/catalog except these; they show the placeholder.
+const NO_PHOTO = new Set([
+  'el-sg-03-greatwhite', 'el-lt-03-hybec', 'el-tl-01-anchor', 'el-tl-01-jainson', 'el-tl-01-truepower',
 ])
 const photoKey = (code, brand) => `${code.toLowerCase()}-${slug(brand)}`
 export const catalogImage = (code, brand) =>
-  PHOTOS.has(photoKey(code, brand)) ? `/images/catalog/${photoKey(code, brand)}.jpg` : '/images/no-photo.svg'
+  NO_PHOTO.has(photoKey(code, brand)) ? '/images/no-photo.svg' : `/images/catalog/${photoKey(code, brand)}.jpg`
 
 export const catalogProducts = CATALOG.flatMap((c) =>
   c.groups.flatMap((g, gi) =>
@@ -284,7 +283,7 @@ export const catalogProducts = CATALOG.flatMap((c) =>
       slabs: [],
       specs: [`series: ${g.type}`, ...g.specs],
       image: catalogImage(g.code, brand),
-      hasPhoto: PHOTOS.has(photoKey(g.code, brand)),
+      hasPhoto: !NO_PHOTO.has(photoKey(g.code, brand)),
       bulkReady: false,
       type: g.type,
       finish: '',
