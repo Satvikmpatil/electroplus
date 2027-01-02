@@ -1,12 +1,12 @@
 import { Link } from 'react-router-dom'
-import { Home, Factory, Building2, Tractor, Package } from 'lucide-react'
+import { ArrowRight, Package } from 'lucide-react'
+import { QUOTE_HOURS } from '../data/bulk'
+import { categoryIcon } from '../data/categoryIcons'
+import { categories as live } from '../data/products'
 
 const categories = [
-  { name: 'Home', desc: 'Switches, wires, MCBs, lights & fans', icon: Home, to: '/products?category=home' },
-  { name: 'Industry', desc: 'Contactors, panels & heavy cables', icon: Factory, to: '/products?category=industry' },
-  { name: 'Construction & Commercial', desc: 'Wiring, DBs & lighting for sites and shops', icon: Building2, to: '/products?category=construction' },
-  { name: 'Agriculture', desc: 'Pump starters, cables & farm power', icon: Tractor, to: '/products?category=agriculture' },
-  { name: 'Bulk Order', desc: 'Slab pricing for large quantities', icon: Package, to: '/bulk-quote', highlight: true },
+  ...live.map((c) => ({ name: c.name, icon: categoryIcon(c.id), to: `/products?category=${c.id}` })),
+  { name: 'Bulk Order', desc: `Send your material list and get a wholesale quotation in ${QUOTE_HOURS} hours.`, icon: Package, to: '/bulk-quote', highlight: true },
 ]
 
 export default function CategoryRow() {
@@ -17,19 +17,31 @@ export default function CategoryRow() {
         <Link to="/products" className="text-sm font-semibold text-navy hover:text-brand">View all</Link>
       </div>
       <div className="grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-5">
-        {categories.map(({ name, desc, icon: Icon, to, highlight }) => (
+        {categories.map(({ name, desc, icon: Icon, to, highlight }) => highlight ? (
+          // Bulk Order is the main way customers buy, so it takes two columns on desktop
+          // (the full row on phones) so it fills the last row of the grid at every width.
           <Link
             key={name}
             to={to}
-            className={`group flex flex-col items-center gap-3 rounded-xl border p-5 text-center transition hover:-translate-y-1 hover:shadow-md ${
-              highlight ? 'border-brand bg-brand-50' : 'border-slate-200 bg-white hover:border-navy'
-            }`}
+            className="group col-span-2 flex flex-col items-center gap-3 rounded-xl border border-brand bg-brand-50 p-5 text-center transition hover:-translate-y-1 hover:shadow-md md:col-span-1 lg:col-span-2 lg:flex-row lg:gap-5 lg:text-left"
           >
-            <span className={`grid h-14 w-14 place-items-center rounded-full ${highlight ? 'bg-brand text-white' : 'bg-navy-100 text-navy'}`}>
+            <span className="grid h-16 w-16 shrink-0 place-items-center rounded-full bg-brand text-white"><Icon size={32} /></span>
+            <span className="flex flex-col gap-1">
+              <span className="font-display text-lg font-bold text-navy">{name}</span>
+              <span className="text-sm text-slate-600">{desc}</span>
+              <span className="mt-2 inline-flex items-center gap-1.5 self-center rounded-lg bg-brand px-4 py-2 text-sm font-semibold text-white group-hover:bg-brand-600 lg:self-start">Send your list <ArrowRight size={16} /></span>
+            </span>
+          </Link>
+        ) : (
+          <Link
+            key={name}
+            to={to}
+            className="group flex flex-col items-center gap-3 rounded-xl border border-slate-200 bg-white p-5 text-center transition hover:-translate-y-1 hover:border-navy hover:shadow-md"
+          >
+            <span className="grid h-14 w-14 place-items-center rounded-full bg-navy-100 text-navy">
               <Icon size={28} />
             </span>
-            <span className="font-display text-base font-bold text-navy">{name}</span>
-            <span className="text-xs text-slate-600">{desc}</span>
+            <span className="font-display text-sm font-bold leading-snug text-navy sm:text-base">{name}</span>
           </Link>
         ))}
       </div>

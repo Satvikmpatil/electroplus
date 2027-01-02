@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
 import { Package, ArrowRight } from 'lucide-react'
+import { QUOTE_HOURS } from '../data/bulk'
 
 export default function PromoBanner() {
   return (
@@ -8,7 +9,7 @@ export default function PromoBanner() {
         <div>
           <span className="chip bg-brand text-white"><Package size={14} /> Contractors & Builders</span>
           <h2 className="mt-3 font-display text-2xl font-extrabold md:text-3xl">Buying in bulk? Unlock wholesale slab pricing.</h2>
-          <p className="mt-1 text-blue-100">Quantity-based discounts, GST invoicing and direct wholesaler dispatch. Quote in 2 hours.</p>
+          <p className="mt-1 text-blue-100">Quantity-based discounts, GST invoicing and direct wholesaler dispatch. Quote in {QUOTE_HOURS} hours.</p>
         </div>
         <Link to="/bulk-quote" className="btn-primary shrink-0 px-7 py-3">Get a Bulk Quote <ArrowRight size={18} /></Link>
       </div>

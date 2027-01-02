@@ -1,25 +1,26 @@
-// Mega-menu structure. `type` matches a product type; `q` narrows by a search word.
-const link = (label, type, q) => ({ label, to: `/products?${[type && `type=${encodeURIComponent(type)}`, q && `q=${encodeURIComponent(q)}`].filter(Boolean).join('&')}` })
+// Mega-menu structure. `type` matches a product type (sub-category name).
+const link = (label, type) => ({ label, to: `/products?type=${encodeURIComponent(type)}` })
+const types = (...names) => names.map((n) => link(n, n))
 
 export const menu = [
   {
     key: 'consumer',
     label: 'Consumer',
     groups: [
-      { title: 'Switches & Sockets', items: [link('Switches', 'Switches'), link('Sockets & Plugs', 'Sockets & Plugs'), link('Plates & Frames', 'Plates & Frames'), link('Fan Regulators & Dimmers', 'Fans & Regulators'), link('Chargers & USB', 'Chargers & USB')] },
-      { title: 'Lighting', items: [link('All Lighting', 'LED Lights & Bulbs'), link('Downlights', 'LED Lights & Bulbs', 'downlight'), link('Panel Lights', 'LED Lights & Bulbs', 'panel'), link('LED Bulbs', 'LED Lights & Bulbs', 'bulb'), link('Flood Lights', 'LED Lights & Bulbs', 'flood'), link('Battens', 'LED Lights & Bulbs', 'batten')] },
-      { title: 'Wires & Boards', items: [link('Wires & Cables', 'Wires & Cables'), link('Distribution Boards', 'Distribution Boards'), link('Fuses', 'Fuses')] },
-      { title: 'Home Security', items: [link('Doorbells & Security', 'Doorbells & Security'), link('Video Door Phones', 'Doorbells & Security', 'video'), link('Cameras', 'Doorbells & Security', 'camera')] },
+      { title: 'Switches & Sockets', items: types('Modular Switches', 'Modular Sockets', 'Regulators, Dimmers & Indicators', 'Cover Plates & Surface Boxes', 'Non-Modular & Surface Accessories', 'Door Bells & Smart Automation') },
+      { title: 'Lighting', items: types('LED Bulbs & Battens', 'Ceiling & Recessed Panel Lights', 'Strip, Profile & Cove Lighting', 'Outdoor, Street & Industrial Lights', 'Decorative & Smart Lighting') },
+      { title: 'Fans, Heating & Cooling', items: types('Ceiling Fans', 'Table, Pedestal & Wall Fans', 'Exhaust & Industrial Fans', 'Water Heaters (Geysers)', 'Air Coolers & Room Heaters') },
+      { title: 'Kitchen & Home Appliances', items: types('Food Preparation Appliances', 'Cooking & Heating Appliances', 'Garment Care & Home Utility', 'Large Home Appliances') },
     ],
   },
   {
     key: 'industrial',
     label: 'Industrial',
     groups: [
-      { title: 'Circuit Breakers', items: [link('All Circuit Breakers', 'Circuit Breakers'), link('MCB', 'Circuit Breakers', 'mcb'), link('MCCB', 'Circuit Breakers', 'mccb'), link('RCCB', 'Circuit Breakers', 'rccb'), link('ACB', 'Circuit Breakers', 'acb')] },
-      { title: 'Contactors & Relays', items: [link('All Contactors & Relays', 'Contactors & Relays'), link('Contactors', 'Contactors & Relays', 'contactor'), link('Relays', 'Contactors & Relays', 'relay'), link('Timers', 'Contactors & Relays', 'timer')] },
-      { title: 'Switchgear & Control', items: [link('Switchgear & Industrial', 'Switchgear & Industrial'), link('Disconnectors', 'Switchgear & Industrial', 'disconnector'), link('Pilot Devices', 'Switchgear & Industrial', 'pilot'), link('Fuses', 'Fuses')] },
-      { title: 'Panels & Cables', items: [link('Distribution Boards', 'Distribution Boards'), link('Wires & Cables', 'Wires & Cables')] },
+      { title: 'Wires & Cables', items: types('House Wiring (Single Core)', 'Flexible Multicore Cables', 'Submersible & Flat Cables', 'Armoured & Service Cables', 'Communication & Data Cables') },
+      { title: 'Conduits & Switchgear', items: types('PVC Conduits & Casing', 'Conduit Fittings & Boxes', 'MCBs & Isolators', 'RCCB, RCBO & Surge Protection', 'Distribution Boards & Enclosures', 'Heavy Switchgear & Meters') },
+      { title: 'Power Backup & Pumps', items: types('Inverters, UPS, Batteries & Stabilizers', 'Domestic Water Pumps') },
+      { title: 'Tools & Consumables', items: types('Consumables & Terminations', 'Electrician Tools & Testers') },
     ],
   },
 ]

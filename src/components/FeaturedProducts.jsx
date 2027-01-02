@@ -1,6 +1,9 @@
 import { Link } from 'react-router-dom'
-import { products } from '../data/products'
+import { getProductByCode } from '../data/products'
 import ProductCard from './ProductCard'
+
+// A mix across categories, all with photos: wire, switch, MCB, RCCB, fan.
+const POPULAR = ['EL-WR-01-POLYCAB', 'EL-SW-01-LEGRAND', 'EL-SG-01-SCHNEIDER', 'EL-SG-02-LEGRAND', 'EL-FN-01-CROMPTON']
 
 export default function FeaturedProducts() {
   return (
@@ -12,8 +15,9 @@ export default function FeaturedProducts() {
         </div>
         <Link to="/products" className="text-sm font-semibold text-navy hover:text-brand">Browse all products</Link>
       </div>
-      <div className="grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">
-        {['GM', 'Havells', 'Schneider', 'Lisha'].map((b) => products.find((p) => p.brand === b && p.hasPhoto)).filter(Boolean).map((p) => <ProductCard key={p.id} p={p} />)}
+      {/* Swipeable row on phones and tablets (5 cards don't fill a 2- or 3-column grid evenly), 5 across on desktop. */}
+      <div className="-mx-4 flex snap-x snap-mandatory gap-3 overflow-x-auto px-4 pb-2 sm:gap-4 lg:mx-0 lg:grid lg:grid-cols-5 lg:overflow-visible lg:px-0 lg:pb-0">
+        {POPULAR.map(getProductByCode).filter(Boolean).map((p) => <div key={p.id} className="grid w-[46%] shrink-0 snap-start sm:w-[31%] lg:w-auto"><ProductCard p={p} /></div>)}
       </div>
     </section>
   )

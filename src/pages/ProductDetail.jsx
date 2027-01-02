@@ -1,9 +1,10 @@
 import { useEffect, useMemo, useState } from 'react'
-import { Link, useNavigate, useParams } from 'react-router-dom'
+import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom'
 import { ChevronRight, ClipboardList, ShoppingCart, Zap, Truck, ShieldCheck, BadgePercent } from 'lucide-react'
 import QtyInput from '../components/QtyInput'
 import ProductCard from '../components/ProductCard'
-import { categories, getProduct, inr, products } from '../data/products'
+import OptionPicker, { pickState } from '../components/OptionPicker'
+import { categories, getProduct, inr, onRequest, products } from '../data/products'
 import { useCart } from '../context/CartContext'
 
 export default function ProductDetail() {
@@ -12,7 +13,11 @@ export default function ProductDetail() {
   const { add } = useCart()
   const navigate = useNavigate()
   const [qty, setQty] = useState(1)
-  useEffect(() => setQty(1), [id])
+  const [sp] = useSearchParams()
+  const fromUrl = () => Object.fromEntries((p?.options || []).filter((o) => o.values.includes(sp.get(o.key))).map((o) => [o.key, sp.get(o.key)]))
+  const [picked, setPicked] = useState(fromUrl)
+  useEffect(() => { setQty(1); setPicked(fromUrl()) }, [id])
+  const [needPick, setNeedPick] = useState(false)
 
   const similar = useMemo(() => {
     if (!p) return []
@@ -39,7 +44,14 @@ export default function ProductDetail() {
     return k > 0 ? [s.slice(0, k).replace(/^./, (c) => c.toUpperCase()), s.slice(k + 2)] : [i === 0 ? 'Series' : 'Detail', s]
   })]
 
-  const buyNow = () => { add(p.id, qty); navigate('/cart') }
+  const { opt } = pickState(p.options, picked)
+  const addToCart = (go) => {
+    if (p.options && !opt) { setNeedPick(true); return }
+    setNeedPick(false)
+    add(p.id, qty, opt)
+    if (go) navigate('/cart')
+  }
+  const buyNow = () => addToCart(true)
 
   return (
     <div className="mx-auto max-w-[1280px] px-4 py-6">
@@ -61,8 +73,9 @@ export default function ProductDetail() {
           <p className="mt-1 text-sm text-slate-500">Code: {p.code}</p>
 
           <div className="mt-5 flex items-baseline gap-3">
-            <span className="font-display text-4xl font-extrabold text-navy">{inr(p.price)}</span>
-            <span className="text-sm text-slate-400">MRP (catalogue list price)</span>
+            {onRequest(p)
+              ? <><span className="font-display text-3xl font-extrabold text-brand-dark">Price on request</span><span className="text-sm text-slate-400">add to cart and we send you a quotation</span></>
+              : <><span className="font-display text-4xl font-extrabold text-navy">{inr(p.price)}</span><span className="text-sm text-slate-400">MRP (catalogue list price)</span></>}
           </div>
 
           <div className="mt-5 rounded-xl border border-brand/40 bg-brand-50 p-4">
@@ -71,15 +84,21 @@ export default function ProductDetail() {
             <Link to="/bulk-quote" className="mt-2 inline-flex items-center gap-1 text-sm font-semibold text-navy hover:text-brand"><ClipboardList size={15} /> Get a bulk quote</Link>
           </div>
 
+          {p.options && (
+            <div className="mt-6">
+              <OptionPicker options={p.options} picked={picked} setPicked={setPicked} showMissing={needPick} />
+            </div>
+          )}
+
           <div className="mt-6 flex items-center gap-3">
             <span className="text-sm font-semibold text-navy">Quantity</span>
             <QtyInput width="w-24" value={qty} min={1} onChange={setQty} />
           </div>
           <div className="mt-4 flex gap-3">
-            <button onClick={() => add(p.id, qty)} className="btn-outline flex-1 py-3"><ShoppingCart size={18} /> Add to Cart</button>
+            <button onClick={() => addToCart(false)} className="btn-outline flex-1 py-3"><ShoppingCart size={18} /> Add to Cart</button>
             <button onClick={buyNow} className="btn-primary flex-1 py-3"><Zap size={18} /> Buy Now</button>
           </div>
-          <p className="mt-2 text-sm text-slate-500">Total: <b className="text-navy">{inr(p.price * qty)}</b></p>
+          {!onRequest(p) && <p className="mt-2 text-sm text-slate-500">Total: <b className="text-navy">{inr(p.price * qty)}</b></p>}
 
           <div className="mt-6 grid gap-3 text-sm text-slate-600 sm:grid-cols-2">
             <p className="flex items-start gap-2"><Truck size={18} className="mt-0.5 shrink-0 text-navy" /> Delivery across North Karnataka</p>

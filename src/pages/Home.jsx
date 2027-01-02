@@ -1,5 +1,6 @@
-import { Link } from 'react-router-dom'
-import { ArrowRight, Package, MapPin, ShieldCheck, Store, Truck, Headphones } from 'lucide-react'
+import { useRef, useState } from 'react'
+import { Link, useNavigate } from 'react-router-dom'
+import { ArrowRight, MapPin, ShieldCheck, Store, Truck, Receipt, UploadCloud, Camera, MessageCircle, CheckCircle2 } from 'lucide-react'
 import CategoryRow from '../components/CategoryRow'
 import PromoBanner from '../components/PromoBanner'
 import HowItWorks from '../components/HowItWorks'
@@ -7,61 +8,90 @@ import Testimonials from '../components/Testimonials'
 import TopCategories from '../components/TopCategories'
 import BrandRow from '../components/BrandRow'
 import FeaturedProducts from '../components/FeaturedProducts'
+import { FILE_TYPES, QUOTE_HOURS, whatsappLink } from '../data/bulk'
+import { products } from '../data/products'
 
 const features = [
-  [ShieldCheck, '100% Genuine', 'Products'],
-  [Store, 'Direct from', 'Wholesalers'],
-  [Truck, 'Fast Delivery', 'across North Karnataka'],
-  [Headphones, 'Dedicated', 'Customer Support'],
+  [ShieldCheck, '100% genuine', 'brands'],
+  [Store, 'Verified', 'wholesalers'],
+  [Receipt, 'GST invoice', 'on every order'],
+  [Truck, 'Site delivery', 'across North Karnataka'],
 ]
+
+// The first thing on the page: drop a list and go straight to the quote request with it attached.
+function SendList() {
+  const nav = useNavigate()
+  const fileRef = useRef(null)
+  const camRef = useRef(null)
+  const [drag, setDrag] = useState(false)
+  const go = (list) => list.length && nav('/bulk-quote', { state: { files: [...list] } })
+  return (
+    <div className="rounded-2xl bg-white p-5 text-slate-800 shadow-2xl sm:p-6">
+      <h2 className="font-display text-xl font-extrabold text-navy">Get a quotation for your list</h2>
+      <div
+        onDragOver={(e) => { e.preventDefault(); setDrag(true) }}
+        onDragLeave={() => setDrag(false)}
+        onDrop={(e) => { e.preventDefault(); setDrag(false); go(e.dataTransfer.files) }}
+        className={`mt-4 rounded-xl border-2 border-dashed p-5 text-center transition ${drag ? 'border-brand bg-brand-50' : 'border-slate-300 bg-navy-50/60'}`}
+      >
+        <UploadCloud size={34} className="mx-auto text-navy" />
+        <p className="mt-2 text-sm font-semibold text-navy">Drop your Excel, PDF or photo here</p>
+        <div className="mt-3 grid grid-cols-2 gap-2">
+          <button type="button" onClick={() => fileRef.current?.click()} className="btn-primary px-3 py-2.5 text-sm"><UploadCloud size={16} /> Upload list</button>
+          <button type="button" onClick={() => camRef.current?.click()} className="btn-outline bg-white px-3 py-2.5 text-sm"><Camera size={16} /> Take photo</button>
+        </div>
+        <input ref={fileRef} type="file" multiple accept={FILE_TYPES.map((e) => `.${e}`).join(',')} className="hidden" onChange={(e) => go(e.target.files)} />
+        <input ref={camRef} type="file" accept="image/*" capture="environment" className="hidden" onChange={(e) => go(e.target.files)} />
+      </div>
+      <div className="mt-3 text-sm">
+        <a href={whatsappLink('Hi ElectroPlus, I want a quotation for my material list.')} target="_blank" rel="noreferrer" className="flex items-center justify-center gap-2 rounded-lg border border-slate-200 px-3 py-2.5 font-semibold text-success hover:border-success"><MessageCircle size={16} /> WhatsApp it</a>
+      </div>
+      <ul className="mt-4 space-y-1.5 text-sm text-slate-600">
+        <li className="flex items-center gap-2"><CheckCircle2 size={16} className="shrink-0 text-success" /> Quotation in {QUOTE_HOURS} hours on WhatsApp or email</li>
+        <li className="flex items-center gap-2"><CheckCircle2 size={16} className="shrink-0 text-success" /> No payment until you accept the price</li>
+      </ul>
+    </div>
+  )
+}
 
 export default function Home() {
   return (
     <>
-    <section className="bg-brand-navy text-white">
-      <div className="mx-auto grid max-w-[1280px] items-center gap-10 px-4 py-12 md:grid-cols-2 md:py-16">
-        <div>
-          <span className="mb-4 inline-flex items-center gap-2 rounded-full bg-brand-50 px-3 py-1 text-xs font-semibold text-brand-dark">
-            <MapPin size={14} /> Now serving North Karnataka
-          </span>
-          <h1 className="font-display text-4xl font-extrabold leading-tight md:text-5xl">
-            Your Complete Electrical Partner, All in One Place
-          </h1>
-          <p className="mt-4 max-w-lg text-lg text-blue-100">
-            Direct from verified wholesalers to North Karnataka. Genuine electricals at wholesale prices, delivered to your city.
-          </p>
-          <div className="mt-8 flex flex-wrap gap-3">
-            <Link to="/products" className="btn-primary px-7 py-3">
-              Shop Now <ArrowRight size={18} />
+      <section className="bg-brand-navy text-white">
+        <div className="mx-auto grid max-w-[1280px] items-center gap-8 px-4 py-10 md:grid-cols-[minmax(0,1fr)_420px] md:gap-12 md:py-16">
+          <div>
+            <span className="mb-4 inline-flex items-center gap-2 rounded-full bg-brand-50 px-3 py-1 text-xs font-semibold text-brand-dark">
+              <MapPin size={14} /> Bulk electricals for North Karnataka
+            </span>
+            <h1 className="font-display text-4xl font-extrabold leading-tight md:text-5xl">
+              Send your material list. Get a wholesale quotation in {QUOTE_HOURS} hours.
+            </h1>
+            <p className="mt-4 max-w-xl text-lg text-blue-100">
+              Need any electrical item? We supply it all. Even if you can't find it on the website, add it to your list and we will get it for you. Don't worry.
+            </p>
+            <Link to="/products" className="mt-6 inline-flex items-center gap-1.5 font-semibold text-white underline-offset-4 hover:underline">
+              Or browse {products.length} products by brand <ArrowRight size={17} />
             </Link>
-            <Link to="/bulk-quote" className="btn border border-white/50 px-7 py-3 text-white hover:bg-white/10">
-              <Package size={18} /> Get a Bulk Order
-            </Link>
+            <div className="mt-8 grid grid-cols-2 gap-4 border-t border-white/15 pt-6 sm:grid-cols-4">
+              {features.map(([Icon, a, b]) => (
+                <div key={a} className="flex items-center gap-2.5">
+                  <Icon size={26} className="shrink-0 text-brand" />
+                  <p className="text-xs leading-tight text-blue-100"><b className="block text-sm text-white">{a}</b>{b}</p>
+                </div>
+              ))}
+            </div>
           </div>
-          <div className="mt-8 grid grid-cols-2 gap-x-4 gap-y-4 border-t border-white/15 pt-6 sm:grid-cols-4">
-            {features.map(([Icon, a, b]) => (
-              <div key={a} className="flex items-center gap-2.5">
-                <Icon size={26} className="shrink-0 text-brand" />
-                <p className="text-xs leading-tight text-blue-100"><b className="block text-sm text-white">{a}</b>{b}</p>
-              </div>
-            ))}
-          </div>
+          <SendList />
         </div>
-        <img
-          src="/images/hero.jpg"
-          alt="Wholesale electrical warehouse with MCBs, copper wires and modular switches"
-          className="h-[320px] w-full rounded-2xl border-4 border-white/20 object-cover shadow-2xl md:h-[380px]"
-        />
-      </div>
-    </section>
-    <CategoryRow />
-    <div className="h-10" />
-    <TopCategories />
+      </section>
+      <HowItWorks />
+      <CategoryRow />
+      <div className="h-10" />
+      <TopCategories />
       <FeaturedProducts />
-    <PromoBanner />
-    <BrandRow />
-    <HowItWorks />
-    <Testimonials />
+      <PromoBanner />
+      <BrandRow />
+      <Testimonials />
     </>
   )
 }

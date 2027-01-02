@@ -10,17 +10,21 @@ export function CartProvider({ children }) {
   })
   useEffect(() => { localStorage.setItem('ep_cart', JSON.stringify(items)) }, [items])
 
-  const add = (id, qty = 1) => {
-    const name = products.find((p) => p.id === id)?.name
-    setToast(`Added to cart: ${name}`)
-    setTimeout(() => setToast(null), 2200)
-    setItems((cur) => cur.some((i) => i.id === id)
-      ? cur.map((i) => (i.id === id ? { ...i, qty: i.qty + qty } : i))
-      : [...cur, { id, qty }])
+  const same = (i, id, opt) => i.id === id && (i.opt || '') === (opt || '')
+  // quiet: the caller shows its own confirmation (e.g. the quick-add panel), so skip the toast.
+  const add = (id, qty = 1, opt, { quiet = false } = {}) => {
+    if (!quiet) {
+      const name = products.find((p) => p.id === id)?.name
+      setToast(`Added to cart: ${name}`)
+      setTimeout(() => setToast(null), 2200)
+    }
+    setItems((cur) => cur.some((i) => same(i, id, opt))
+      ? cur.map((i) => (same(i, id, opt) ? { ...i, qty: i.qty + qty } : i))
+      : [...cur, { id, qty, ...(opt ? { opt } : {}) }])
   }
-  const setQty = (id, qty) =>
-    setItems((cur) => cur.map((i) => (i.id === id ? { ...i, qty: Math.max(1, qty) } : i)))
-  const remove = (id) => setItems((cur) => cur.filter((i) => i.id !== id))
+  const setQty = (id, qty, opt) =>
+    setItems((cur) => cur.map((i) => (same(i, id, opt) ? { ...i, qty: Math.max(1, qty) } : i)))
+  const remove = (id, opt) => setItems((cur) => cur.filter((i) => !same(i, id, opt)))
   const clear = () => setItems([])
 
   const detailed = useMemo(

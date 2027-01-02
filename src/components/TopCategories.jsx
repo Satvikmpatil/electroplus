@@ -2,15 +2,15 @@ import { Link } from 'react-router-dom'
 import { ArrowRight } from 'lucide-react'
 import { products } from '../data/products'
 
-// Photos come from the catalogue (picked by product code). Wires have no photo in the price lists, so a generic image is used.
+// Each tile shows the photo of a real product in that sub-category (picked by product code).
 const tiles = [
-  { label: 'Wires & Cables', type: 'Wires & Cables', image: '/images/wire.jpg' },
-  { label: 'Switches', type: 'Switches', code: '10AC2007XSWAAFT' },
-  { label: 'Lighting', type: 'LED Lights & Bulbs', code: '20DL39R100GWHFT' },
-  { label: 'Circuit Breakers', type: 'Circuit Breakers', code: '40GHDCX10MPNAFT' },
-  { label: 'Fans & Regulators', type: 'Fans & Regulators', code: '10AB1033XRGEAFT' },
-  { label: 'Sockets & Plugs', type: 'Sockets & Plugs', code: '10GM3001XPTABFT' },
-].map((t) => ({ ...t, image: t.image || products.find((p) => p.code === t.code)?.image }))
+  { label: 'House Wiring', type: 'House Wiring (Single Core)', code: 'EL-WR-01-HAVELLS' },
+  { label: 'Modular Switches', type: 'Modular Switches', code: 'EL-SW-01-LEGRAND' },
+  { label: 'MCBs & Isolators', type: 'MCBs & Isolators', code: 'EL-SG-01-SCHNEIDER' },
+  { label: 'LED Bulbs & Battens', type: 'LED Bulbs & Battens', code: 'EL-LT-01-PHILIPS' },
+  { label: 'Ceiling Fans', type: 'Ceiling Fans', code: 'EL-FN-01-CROMPTON' },
+  { label: 'Water Heaters', type: 'Water Heaters (Geysers)', code: 'EL-AP-01-RACOLD' },
+].map((t) => ({ ...t, image: products.find((p) => p.code === t.code)?.image || '/images/no-photo.svg' }))
 
 export default function TopCategories() {
   return (
