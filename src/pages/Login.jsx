@@ -120,7 +120,7 @@ export default function Login() {
         </form>
 
         <p className="mt-5 text-center text-sm text-slate-600">
-          {mode === 'signin' ? "New to ElectroPlus? " : 'Already have an account? '}
+          {mode === 'signin' ? "New to SocketKart? " : 'Already have an account? '}
           <button type="button" onClick={() => switchMode(mode === 'signin' ? 'signup' : 'signin')} className="font-bold text-navy hover:text-brand">
             {mode === 'signin' ? 'Create an account' : 'Sign in'}
           </button>

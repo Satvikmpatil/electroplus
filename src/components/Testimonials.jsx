@@ -20,7 +20,7 @@ const reviews = [
     name: 'Suresh Patil',
     role: 'Verified Electrician',
     city: 'Kalaburagi, Karnataka',
-    text: 'Joining the ElectroPlus Electrician Network doubled my weekly installation jobs in Kalaburagi with transparent payouts.',
+    text: 'Joining the SocketKart Electrician Network doubled my weekly installation jobs in Kalaburagi with transparent payouts.',
     rating: 5,
   },
 ]

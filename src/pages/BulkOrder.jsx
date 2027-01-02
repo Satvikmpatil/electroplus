@@ -161,7 +161,7 @@ export default function BulkOrder() {
           </div>
         </div>
         <div className="mt-6 flex flex-wrap justify-center gap-3">
-          <a href={whatsappLink(`Hi ElectroPlus, I sent bulk order ${done.ref}.`)} target="_blank" rel="noreferrer" className="btn border border-success px-5 text-success hover:bg-success-container"><MessageCircle size={17} /> Message us on WhatsApp</a>
+          <a href={whatsappLink(`Hi SocketKart, I sent bulk order ${done.ref}.`)} target="_blank" rel="noreferrer" className="btn border border-success px-5 text-success hover:bg-success-container"><MessageCircle size={17} /> Message us on WhatsApp</a>
           <button onClick={() => { setDone(null); setFiles([]); setShowErrors(false) }} className="btn-outline">Send another list</button>
         </div>
       </div>
@@ -314,7 +314,7 @@ export default function BulkOrder() {
             <h2 className="mb-4 font-display font-bold text-navy">What happens next</h2>
             <Steps current={hasList ? 0 : -1} />
           </div>
-          <a href={whatsappLink('Hi ElectroPlus, I want a quotation for my material list.')} target="_blank" rel="noreferrer" className="flex items-center gap-3 rounded-xl border border-success/30 bg-success-container p-4 text-sm text-on-success-container hover:border-success">
+          <a href={whatsappLink('Hi SocketKart, I want a quotation for my material list.')} target="_blank" rel="noreferrer" className="flex items-center gap-3 rounded-xl border border-success/30 bg-success-container p-4 text-sm text-on-success-container hover:border-success">
             <MessageCircle size={22} className="shrink-0 text-success" />
             <span><b className="block">Prefer WhatsApp?</b>Send a photo of your list to us directly.</span>
           </a>

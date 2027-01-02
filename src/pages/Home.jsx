@@ -44,7 +44,7 @@ function SendList() {
         <input ref={camRef} type="file" accept="image/*" capture="environment" className="hidden" onChange={(e) => go(e.target.files)} />
       </div>
       <div className="mt-3 text-sm">
-        <a href={whatsappLink('Hi ElectroPlus, I want a quotation for my material list.')} target="_blank" rel="noreferrer" className="flex items-center justify-center gap-2 rounded-lg border border-slate-200 px-3 py-2.5 font-semibold text-success hover:border-success"><MessageCircle size={16} /> WhatsApp it</a>
+        <a href={whatsappLink('Hi SocketKart, I want a quotation for my material list.')} target="_blank" rel="noreferrer" className="flex items-center justify-center gap-2 rounded-lg border border-slate-200 px-3 py-2.5 font-semibold text-success hover:border-success"><MessageCircle size={16} /> WhatsApp it</a>
       </div>
       <ul className="mt-4 space-y-1.5 text-sm text-slate-600">
         <li className="flex items-center gap-2"><CheckCircle2 size={16} className="shrink-0 text-success" /> Quotation in {QUOTE_HOURS} hours on WhatsApp or email</li>
@@ -75,7 +75,7 @@ export default function Home() {
             <div className="mt-8 grid grid-cols-2 gap-4 border-t border-white/15 pt-6 sm:grid-cols-4">
               {features.map(([Icon, a, b]) => (
                 <div key={a} className="flex items-center gap-2.5">
-                  <Icon size={26} className="shrink-0 text-brand" />
+                  <Icon size={26} className="shrink-0 text-brand-light" />
                   <p className="text-xs leading-tight text-blue-100"><b className="block text-sm text-white">{a}</b>{b}</p>
                 </div>
               ))}

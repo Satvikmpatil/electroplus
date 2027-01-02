@@ -14,7 +14,7 @@ const shop = [
 const company = [
   ['Sell as Wholesaler', '/join'],
   ['Electrician Network', '/join'],
-  ['About ElectroPlus', '/about'],
+  ['About SocketKart', '/about'],
   ['Contact Us', '/contact'],
   ['Warranty Claims', '/warranty'],
 ]
@@ -22,7 +22,7 @@ const cities = ['Hubballi', 'Dharwad', 'Belagavi', 'Vijayapura', 'Kalaburagi', '
 const social = ['YouTube', 'LinkedIn', 'Instagram']
 
 const heading = 'mb-3 font-display text-base font-bold text-white'
-const link = 'text-sm text-blue-100 hover:text-brand'
+const link = 'text-sm text-blue-100 hover:text-brand-light'
 
 export default function Footer() {
   return (
@@ -33,10 +33,10 @@ export default function Footer() {
           <p className="mt-4 text-sm">Shop • Plan • Install • Maintain.</p>
           <p className="mt-2 max-w-xs text-sm">Genuine wholesale electricals, delivered straight from verified wholesalers to North Karnataka.</p>
           <a
-            href="https://wa.me/911800000000?text=Hi%20ElectroPlus"
+            href="https://wa.me/911800000000?text=Hi%20SocketKart"
             target="_blank"
             rel="noreferrer"
-            className="mt-5 inline-flex items-center gap-2 rounded-lg bg-green-600 px-4 py-2 text-sm font-semibold text-white hover:bg-green-700"
+            className="mt-5 inline-flex items-center gap-2 rounded-lg bg-brand px-4 py-2 text-sm font-semibold text-white hover:bg-brand-600"
           >
             <MessageCircle size={16} /> WhatsApp Support (24/7)
           </a>
@@ -55,14 +55,14 @@ export default function Footer() {
         <div>
           <h3 className={heading}>Connect</h3>
           <ul className="space-y-3 text-sm">
-            <li className="flex items-center gap-2"><Phone size={16} className="text-brand" /> Toll-Free: 1800-102-3940</li>
-            <li className="flex items-center gap-2"><Mail size={16} className="text-brand" /> support@electroplus.in</li>
-            <li className="flex items-center gap-2"><Clock size={16} className="text-brand" /> Support 24/7, Orders 8 AM to 9 PM</li>
-            <li className="flex items-start gap-2"><MapPin size={16} className="mt-0.5 shrink-0 text-brand" /> Hubballi, Karnataka</li>
+            <li className="flex items-center gap-2"><Phone size={16} className="text-brand-light" /> Toll-Free: 1800-102-3940</li>
+            <li className="flex items-center gap-2"><Mail size={16} className="text-brand-light" /> support@electroplus.in</li>
+            <li className="flex items-center gap-2"><Clock size={16} className="text-brand-light" /> Support 24/7, Orders 8 AM to 9 PM</li>
+            <li className="flex items-start gap-2"><MapPin size={16} className="mt-0.5 shrink-0 text-brand-light" /> Hubballi, Karnataka</li>
           </ul>
           <div className="mt-4 flex flex-wrap gap-2">
             {social.map((s) => (
-              <a key={s} href="#" className="rounded-md border border-white/30 px-3 py-1 text-xs font-semibold text-white hover:border-brand hover:text-brand">{s}</a>
+              <a key={s} href="#" className="rounded-md border border-white/30 px-3 py-1 text-xs font-semibold text-white hover:border-brand-light hover:text-brand-light">{s}</a>
             ))}
           </div>
         </div>
@@ -78,11 +78,11 @@ export default function Footer() {
 
       <div className="border-t border-white/10">
         <div className="mx-auto flex max-w-[1280px] flex-col items-center justify-between gap-3 px-4 py-4 text-xs sm:flex-row">
-          <p>© {new Date().getFullYear()} ElectroPlus Marketplace Pvt. Ltd. All rights reserved.</p>
+          <p>© {new Date().getFullYear()} SocketKart. All rights reserved.</p>
           <p className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1">
-            <span className="flex items-center gap-1"><ShieldCheck size={14} className="text-brand" /> 100% Genuine Products</span>
-            <span className="flex items-center gap-1"><FileText size={14} className="text-brand" /> GST Invoices</span>
-            <span className="flex items-center gap-1"><Headphones size={14} className="text-brand" /> 24/7 Support</span>
+            <span className="flex items-center gap-1"><ShieldCheck size={14} className="text-brand-light" /> 100% Genuine Products</span>
+            <span className="flex items-center gap-1"><FileText size={14} className="text-brand-light" /> GST Invoices</span>
+            <span className="flex items-center gap-1"><Headphones size={14} className="text-brand-light" /> 24/7 Support</span>
           </p>
         </div>
       </div>

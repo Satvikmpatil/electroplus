@@ -1,9 +1,9 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
-import { ArrowLeft, ArrowUpDown, Check, ChevronDown, SlidersHorizontal, X } from 'lucide-react'
+import { ArrowLeft, ArrowUpDown, Check, ChevronDown, SlidersHorizontal, X, LayoutGrid } from 'lucide-react'
 import { categories, products } from '../data/products'
 import { ALL_OPTIONS } from '../data/options'
-import { categoryIcon } from '../data/categoryIcons'
+import { categoryIcon, categoryShort } from '../data/categoryIcons'
 import ProductCard from '../components/ProductCard'
 
 const PAGE = 48
@@ -249,7 +249,7 @@ export default function Products() {
     </div>
   )
 
-  const pill = (on) => `shrink-0 whitespace-nowrap rounded-full border px-4 py-1.5 text-sm font-semibold ${on ? 'border-navy bg-navy text-white' : 'border-slate-300 bg-white text-navy hover:border-navy'}`
+  const pill = (on) => `rounded-lg border px-3 py-2 text-left text-xs sm:px-4 sm:text-sm font-semibold ${on ? 'border-navy bg-navy text-white' : 'border-slate-300 bg-white text-navy hover:border-navy'}`
   const tileGrid = 'grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4'
 
   return (
@@ -267,13 +267,28 @@ export default function Products() {
       </p>
 
       {!typeParam && (
-        <div className="-mx-3 mt-4 flex gap-2 overflow-x-auto px-3 pb-1 sm:mx-0 sm:px-0">
-          <button onClick={() => setCat('')} className={pill(!cat)}>All</button>
-          {categories.map((c) => <button key={c.id} onClick={() => setCat(c.id)} className={pill(cat === c.id)}>{c.name}</button>)}
+        // "All" plus the 8 categories: one row of nine on desktop, 3 x 3 on phones, so every tile is equal.
+        <div className="mt-5 grid grid-cols-3 gap-2 sm:gap-3 lg:grid-cols-9">
+          {[{ id: '', name: 'All products' }, ...categories].map((c) => {
+            const Icon = c.id ? categoryIcon(c.id) : LayoutGrid
+            const on = cat === c.id
+            return (
+              <button
+                key={c.id}
+                onClick={() => setCat(c.id)}
+                title={c.name}
+                aria-pressed={on}
+                className={`flex flex-col items-center gap-2 rounded-lg border px-1.5 py-3 text-center transition ${on ? 'border-navy bg-navy text-white' : 'border-slate-200 bg-white text-navy hover:border-brand hover:shadow-md'}`}
+              >
+                <span className={`grid h-11 w-11 shrink-0 place-items-center rounded-full ${on ? 'bg-white/15 text-white' : 'bg-brand-50 text-brand'}`}><Icon size={22} /></span>
+                <span className="flex min-h-8 items-center text-xs font-semibold leading-4 sm:text-[13px]">{categoryShort(c)}</span>
+              </button>
+            )
+          })}
         </div>
       )}
       {siblings.length > 1 && (
-        <div className="-mx-3 mt-4 flex gap-2 overflow-x-auto px-3 pb-1 sm:mx-0 sm:px-0">
+        <div className="mt-4 flex flex-wrap gap-2">
           {siblings.map((t) => <button key={t.type} onClick={() => t.type !== typeParam && pickType(t)} className={pill(t.type === typeParam)}>{t.type}</button>)}
         </div>
       )}

@@ -91,7 +91,7 @@ export default function SearchBox() {
           aria-controls={listId}
           aria-autocomplete="list"
           aria-activedescendant={show && active >= 0 ? `${listId}-${active}` : undefined}
-          className="input rounded-r-none pl-10 pr-24"
+          className="input pl-10 pr-24"
         />
         <button className="absolute right-0 top-0 h-full rounded-r-lg bg-navy px-4 font-semibold text-white sm:px-5">Search</button>
       </form>

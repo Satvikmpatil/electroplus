@@ -15,12 +15,12 @@ export function WhatsAppIcon({ size = 28, className = '' }) {
 export default function WhatsAppButton({ raised }) {
   return (
     <a
-      href={whatsappLink('Hi ElectroPlus, I need a quotation for electrical items.')}
+      href={whatsappLink('Hi SocketKart, I need a quotation for electrical items.')}
       target="_blank"
       rel="noreferrer"
       aria-label="Chat with us on WhatsApp"
       title="Chat with us on WhatsApp"
-      className={`fixed right-4 z-40 grid h-14 w-14 place-items-center rounded-full bg-[#25D366] text-white shadow-lg shadow-black/20 transition hover:scale-105 hover:bg-[#1ebe5b] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#25D366] sm:right-6 lg:bottom-6 ${raised ? 'bottom-[5.25rem]' : 'bottom-5'}`}
+      className={`fixed right-4 z-40 grid h-14 w-14 place-items-center rounded-full bg-brand text-white shadow-lg shadow-black/20 transition hover:scale-105 hover:bg-brand-600 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand sm:right-6 lg:bottom-6 ${raised ? 'bottom-[5.25rem]' : 'bottom-5'}`}
     >
       <WhatsAppIcon size={30} />
     </a>
