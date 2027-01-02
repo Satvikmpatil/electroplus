@@ -18,7 +18,7 @@ export const whatsappLink = (text) => `https://wa.me/${WHATSAPP}?text=${encodeUR
 export const BULK_STEPS = [
   ['Send your list', 'Upload Excel or PDF, or snap a photo of a handwritten list.'],
   ['Wholesalers quote', 'Verified wholesalers near you send their best price for each item.'],
-  [`Quotation in ${QUOTE_HOURS} hours`, 'We send it on WhatsApp, and by email if you add one. Accept it or ask for a better price.'],
+  ['Quotation in {hours} hours', 'We send it on WhatsApp, and by email if you add one. Accept it or ask for a better price.'],
   ['Delivered to your site', 'Genuine products with a GST invoice, anywhere in North Karnataka.'],
 ]
 
@@ -36,15 +36,15 @@ const PHOTO_TYPES = ['jpg', 'jpeg', 'png', 'webp', 'heic']
 const ext = (name) => name.split('.').pop().toLowerCase()
 
 // Adds incoming files to the current ones; returns the new list and any problems to show.
-export function checkFiles(current, incoming) {
+export function checkFiles(current, incoming, t = (s) => s) {
   const next = [...current]
   const problems = []
   for (const f of incoming) {
-    if (!FILE_TYPES.includes(ext(f.name))) { problems.push(`${f.name}: send Excel, CSV, PDF, Word or a photo`); continue }
+    if (!FILE_TYPES.includes(ext(f.name))) { problems.push(t('{name}: send Excel, CSV, PDF, Word or a photo', { name: f.name })); continue }
     const limit = PHOTO_TYPES.includes(ext(f.name)) ? MAX_MB : MAX_DOC_MB
-    if (f.size > limit * 1024 * 1024) { problems.push(`${f.name} is larger than ${limit} MB. Send it to us on WhatsApp instead`); continue }
+    if (f.size > limit * 1024 * 1024) { problems.push(t('{name} is larger than {limit} MB. Send it to us on WhatsApp instead', { name: f.name, limit })); continue }
     if (next.some((x) => x.name === f.name && x.size === f.size)) continue
-    if (next.length >= MAX_FILES) { problems.push(`You can send up to ${MAX_FILES} files`); break }
+    if (next.length >= MAX_FILES) { problems.push(t('You can send up to {n} files', { n: MAX_FILES })); break }
     next.push(f)
   }
   return { next, problems }

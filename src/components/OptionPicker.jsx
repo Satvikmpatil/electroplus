@@ -1,4 +1,5 @@
 // Variant buttons (grade, size, wattage...) used on the product page and in the quick-add panel.
+import { useLang } from '../i18n/LanguageContext'
 
 // What the current picks add up to: which required options are still missing, and the cart line text.
 export function pickState(options = [], picked = {}) {
@@ -10,13 +11,15 @@ export function pickState(options = [], picked = {}) {
 const plural = (w) => (/s$/.test(w) ? w : /[^aeiou]y$/.test(w) ? w.slice(0, -1) + 'ies' : w + 's')
 
 // Short line for product cards, e.g. "Choose from 21 wattages and 3 colours".
-export function optionSummary(options = []) {
+export function optionSummary(options = [], lang = 'en', t = (s) => s) {
   const parts = options.filter((o) => !o.optional && o.values.length > 1).slice(0, 2)
-    .map((o) => `${o.values.length} ${plural(o.key.toLowerCase())}`)
-  return parts.length ? `Choose from ${parts.join(' and ')}` : ''
+    .map((o) => `${o.values.length} ${lang === 'kn' ? t(o.key) : plural(o.key.toLowerCase())}`)
+  if (!parts.length) return ''
+  return lang === 'kn' ? t('Choose from {list}', { list: parts.join(t(' and ')) }) : `Choose from ${parts.join(' and ')}`
 }
 
 export default function OptionPicker({ options, picked, setPicked, showMissing, compact = false }) {
+  const { t, lang } = useLang()
   const { missing } = pickState(options, picked)
   const btn = compact ? 'px-3 py-1.5' : 'px-4 py-2'
   return (
@@ -26,8 +29,8 @@ export default function OptionPicker({ options, picked, setPicked, showMissing, 
         return (
           <fieldset key={o.key}>
             <legend className={`mb-1.5 text-sm font-semibold ${needed ? 'text-red-600' : 'text-navy'}`}>
-              {o.key}
-              {o.optional && <span className="font-normal text-slate-400"> (optional)</span>}
+              {t(o.key)}
+              {o.optional && <span className="font-normal text-slate-400"> {t('(optional)')}</span>}
               {picked[o.key] && <span className="font-normal text-slate-500">: {picked[o.key]}{o.unit || ''}</span>}
             </legend>
             <div className="flex flex-wrap gap-2">
@@ -50,7 +53,7 @@ export default function OptionPicker({ options, picked, setPicked, showMissing, 
         )
       })}
       {showMissing && missing.length > 0 && (
-        <p className="text-sm font-medium text-red-600">Choose {missing.map((o) => o.key.toLowerCase()).join(', ')} to continue.</p>
+        <p className="text-sm font-medium text-red-600">{t('Choose {list} to continue.', { list: missing.map((o) => (lang === 'kn' ? t(o.key) : o.key.toLowerCase())).join(', ') })}</p>
       )}
     </div>
   )

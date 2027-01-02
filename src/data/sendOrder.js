@@ -33,12 +33,12 @@ const toBase64 = (blob) =>
     r.readAsDataURL(blob)
   })
 
-export async function sendOrderEmail(order, files) {
+export async function sendOrderEmail(order, files, t = (s) => s) {
   const ready = await Promise.all(files.map(shrinkImage))
   const bytes = ready.reduce((s, f) => s + f.size, 0)
   if (bytes > MAX_EMAIL_MB * 1024 * 1024) {
     const mb = (bytes / 1024 / 1024).toFixed(1)
-    throw new Error(`Your files are ${mb} MB together, more than the ${MAX_EMAIL_MB} MB we can send. Remove a file, or send the big ones to us on WhatsApp.`)
+    throw new Error(t('Your files are {mb} MB together, more than the {max} MB we can send. Remove a file, or send the big ones to us on WhatsApp.', { mb, max: MAX_EMAIL_MB }))
   }
   const attachments = await Promise.all(ready.map(async (f) => ({ name: f.name, type: f.type, data: await toBase64(f) })))
 
@@ -50,10 +50,10 @@ export async function sendOrderEmail(order, files) {
       body: JSON.stringify({ ...order, files: attachments }),
     })
   } catch {
-    throw new Error('No internet connection. Check your connection and try again, or send your list on WhatsApp.')
+    throw new Error(t('No internet connection. Check your connection and try again, or send your list on WhatsApp.'))
   }
   if (!res.ok) {
     const { error } = await res.json().catch(() => ({}))
-    throw new Error(res.status === 413 ? 'Your files are too large to send. Remove a file, or send it on WhatsApp.' : `We could not send your request${error ? ` (${error})` : ''}. Please try again, or send it on WhatsApp.`)
+    throw new Error(res.status === 413 ? t('Your files are too large to send. Remove a file, or send it on WhatsApp.') : t('We could not send your request. Please try again, or send it on WhatsApp.') + (error ? ` (${error})` : ''))
   }
 }

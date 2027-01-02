@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Share, SquarePlus, X } from 'lucide-react'
+import { useLang } from '../i18n/LanguageContext'
 
 // "Install app" tile shown above the WhatsApp button.
 // Chrome, Edge and Android fire `beforeinstallprompt` when the site can be installed; we keep
@@ -28,6 +29,7 @@ const isIOS = () =>
   /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)
 
 export default function InstallAppButton() {
+  const { t } = useLang()
   const [, rerender] = useState(0)
   const [help, setHelp] = useState(false)
 
@@ -57,24 +59,24 @@ export default function InstallAppButton() {
   return (
     <div className="relative">
       {help && (
-        <div role="dialog" aria-label="Install SocketKart" className="absolute bottom-0 right-full mr-3 w-64 rounded-2xl border border-slate-200 bg-white p-4 text-sm text-slate-700 shadow-xl">
-          <button onClick={() => setHelp(false)} aria-label="Close" className="absolute right-2 top-2 rounded p-1 text-slate-400 hover:text-navy"><X size={16} /></button>
-          <p className="pr-5 font-display font-bold text-navy">Add SocketKart to your phone</p>
+        <div role="dialog" aria-label={t('Install SocketKart')} className="absolute bottom-0 right-full mr-3 w-64 rounded-2xl border border-slate-200 bg-white p-4 text-sm text-slate-700 shadow-xl">
+          <button onClick={() => setHelp(false)} aria-label={t('Close')} className="absolute right-2 top-2 rounded p-1 text-slate-400 hover:text-navy"><X size={16} /></button>
+          <p className="pr-5 font-display font-bold text-navy">{t('Add SocketKart to your phone')}</p>
           <ol className="mt-2 space-y-1.5">
-            <li className="flex items-center gap-2">1. Tap <Share size={16} className="text-navy" /> Share in Safari</li>
-            <li className="flex items-center gap-2">2. Tap <SquarePlus size={16} className="text-navy" /> Add to Home Screen</li>
+            <li className="flex items-center gap-2">1. {t('Tap Share in Safari')} <Share size={16} className="shrink-0 text-navy" /></li>
+            <li className="flex items-center gap-2">2. {t('Tap Add to Home Screen')} <SquarePlus size={16} className="shrink-0 text-navy" /></li>
           </ol>
         </div>
       )}
       <button
         onClick={install}
-        title="Install the SocketKart app"
-        aria-label="Install the SocketKart app"
+        title={t('Install the SocketKart app')}
+        aria-label={t('Install the SocketKart app')}
         aria-expanded={ios && !deferred ? help : undefined}
         className="flex w-14 flex-col items-center gap-0.5 rounded-2xl border border-slate-200 bg-white py-2 shadow-lg shadow-black/15 transition hover:scale-105 hover:border-brand focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
       >
         <img src="/icon-192.png" alt="" className="h-8 w-8" />
-        <span className="text-xs font-bold text-navy">App</span>
+        <span className="text-xs font-bold text-navy">{t('App')}</span>
       </button>
     </div>
   )

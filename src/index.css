@@ -3,8 +3,11 @@
 @tailwind utilities;
 
 @layer base {
-  body { @apply bg-surface text-slate-800 antialiased; font-family: 'Instrument Sans', system-ui, sans-serif; }
-  h1, h2, h3 { font-family: Mulish, sans-serif; }
+  body { @apply bg-surface text-slate-800 antialiased; font-family: 'Instrument Sans', 'Noto Sans Kannada', system-ui, sans-serif; }
+  h1, h2, h3 { font-family: Mulish, 'Noto Sans Kannada', sans-serif; }
+  /* Kannada letters are taller and carry marks above and below: give lines more room. */
+  html[lang='kn'] body { line-height: 1.65; }
+  html[lang='kn'] h1, html[lang='kn'] h2, html[lang='kn'] h3 { line-height: 1.4; }
 }
 @layer components {
   .btn { @apply inline-flex items-center justify-center gap-2 rounded-lg px-5 py-2.5 font-semibold transition; }

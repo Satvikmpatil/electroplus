@@ -1,7 +1,9 @@
 import { useEffect, useId, useMemo, useRef, useState } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
-import { Search, ClipboardList } from 'lucide-react'
+import { Search, ClipboardList, Mic } from 'lucide-react'
 import { categories, products } from '../data/products'
+import { KN } from '../i18n/kn'
+import { useLang } from '../i18n/LanguageContext'
 
 const DEBOUNCE_MS = 200
 const MAX = 8
@@ -13,8 +15,8 @@ const hasPhoto = (p) => p.hasPhoto !== false && p.image && !p.image.includes('no
 function useDebounced(value, ms) {
   const [v, setV] = useState(value)
   useEffect(() => {
-    const t = setTimeout(() => setV(value), ms)
-    return () => clearTimeout(t)
+    const timer = setTimeout(() => setV(value), ms)
+    return () => clearTimeout(timer)
   }, [value, ms])
   return v
 }
@@ -27,7 +29,8 @@ function suggest(query) {
   const hits = []
   for (const p of products) {
     const name = p.name.toLowerCase()
-    const hay = `${name} ${p.brand} ${p.type || ''} ${p.code || ''} ${catName[p.category] || ''}`.toLowerCase()
+    // The product type and category are also matched by their Kannada names, so typing in Kannada finds them.
+    const hay = `${name} ${p.brand} ${p.type || ''} ${KN[p.type] || ''} ${p.code || ''} ${catName[p.category] || ''} ${KN[catName[p.category]] || ''}`.toLowerCase()
     if (!words.every((w) => hay.includes(w))) continue
     const q = words.join(' ')
     const score = name.startsWith(q) ? 0 : name.includes(q) ? 1 : p.brand.toLowerCase().startsWith(words[0]) ? 2 : 3
@@ -37,13 +40,19 @@ function suggest(query) {
   return { list: hits.slice(0, MAX).map(([, p]) => p), total: hits.length }
 }
 
+const SpeechRec = typeof window !== 'undefined' ? window.SpeechRecognition || window.webkitSpeechRecognition : null
+
 export default function SearchBox() {
+  const { t, lang } = useLang()
   const nav = useNavigate()
   const { pathname, search } = useLocation()
   const [q, setQ] = useState('')
   const [open, setOpen] = useState(false)
   const [active, setActive] = useState(-1)
   const box = useRef(null)
+  const rec = useRef(null)
+  const [listening, setListening] = useState(false)
+  const [micError, setMicError] = useState('')
   const listId = useId()
   const term = useDebounced(q.trim(), DEBOUNCE_MS)
   const { list, total } = useMemo(() => suggest(term), [term])
@@ -57,6 +66,30 @@ export default function SearchBox() {
     document.addEventListener('mousedown', away)
     return () => document.removeEventListener('mousedown', away)
   }, [])
+
+  useEffect(() => () => rec.current?.abort(), [])
+  // Speak the search: the words go into the box and the suggestions open as if typed.
+  const speak = () => {
+    if (listening) { rec.current?.stop(); return }
+    setMicError('')
+    const r = new SpeechRec()
+    r.lang = lang === 'kn' ? 'kn-IN' : 'en-IN'
+    r.interimResults = true
+    r.maxAlternatives = 1
+    r.onresult = (e) => {
+      const text = Array.from(e.results).map((x) => x[0].transcript).join(' ').trim()
+      setQ(text)
+      setOpen(true)
+    }
+    r.onerror = (e) => {
+      if (e.error === 'not-allowed' || e.error === 'service-not-allowed') setMicError(t('Allow the microphone to search by voice.'))
+      else if (e.error === 'no-speech') setMicError(t('We did not hear anything. Try again.'))
+      else if (e.error !== 'aborted') setMicError(t('Voice search did not work. Please type instead.'))
+    }
+    r.onend = () => setListening(false)
+    rec.current = r
+    try { r.start(); setListening(true) } catch { setListening(false) }
+  }
 
   const seeAll = () => { setOpen(false); nav(`/products?q=${encodeURIComponent(q.trim())}`) }
   const choose = (p) => { setOpen(false); setQ(''); nav(`/product/${p.id}`) }
@@ -84,23 +117,37 @@ export default function SearchBox() {
           onChange={(e) => { setQ(e.target.value); setOpen(true) }}
           onFocus={() => setOpen(true)}
           onKeyDown={onKey}
-          placeholder="Search switches, MCBs, wires..."
-          aria-label="Search products"
+          placeholder={t('Search switches, MCBs, wires...')}
+          aria-label={t('Search products')}
           role="combobox"
           aria-expanded={show}
           aria-controls={listId}
           aria-autocomplete="list"
           aria-activedescendant={show && active >= 0 ? `${listId}-${active}` : undefined}
-          className="input pl-10 pr-24"
+          className={`input pl-10 ${SpeechRec ? 'pr-40 sm:pr-44' : 'pr-24'}`}
         />
-        <button className="absolute right-0 top-0 h-full rounded-r-lg bg-navy px-4 font-semibold text-white sm:px-5">Search</button>
+        {SpeechRec && (
+          <button
+            type="button"
+            onClick={speak}
+            aria-label={listening ? t('Stop listening') : t('Search by voice')}
+            aria-pressed={listening}
+            className={`absolute right-[6.25rem] top-1/2 grid h-8 w-8 -translate-y-1/2 place-items-center rounded-full transition sm:right-28 ${listening ? 'animate-pulse bg-red-500 text-white' : 'text-navy hover:bg-navy-50'}`}
+          >
+            <Mic size={18} />
+          </button>
+        )}
+        <button className="absolute right-0 top-0 h-full rounded-r-lg bg-navy px-4 font-semibold text-white sm:px-5">{t('Search')}</button>
       </form>
+      {(listening || micError) && (
+        <p role="status" className={`mt-1.5 text-xs font-medium ${micError && !listening ? 'text-red-600' : 'text-navy'}`}>{listening ? t('Listening… speak now') : micError}</p>
+      )}
 
       {show && (
         <div className="absolute inset-x-0 top-full z-50 mt-2 overflow-hidden rounded-xl border border-slate-200 bg-white shadow-xl">
           {list.length ? (
             <>
-              <ul id={listId} role="listbox" aria-label="Suggestions" className="max-h-[min(28rem,65vh)] overflow-y-auto py-1">
+              <ul id={listId} role="listbox" aria-label={t('Suggestions')} className="max-h-[min(28rem,65vh)] overflow-y-auto py-1">
                 {list.map((p, i) => (
                   <li
                     key={p.id}
@@ -114,7 +161,7 @@ export default function SearchBox() {
                     <Search size={16} className="shrink-0 text-slate-400" />
                     <span className="min-w-0 flex-1">
                       <span className="block truncate text-sm font-semibold text-navy">{p.name}</span>
-                      <span className="block truncate text-xs text-slate-500">{p.type || catName[p.category]}</span>
+                      <span className="block truncate text-xs text-slate-500">{t(p.type || catName[p.category])}</span>
                     </span>
                     {hasPhoto(p)
                       ? <img src={p.image} alt="" loading="lazy" className="h-11 w-11 shrink-0 rounded-lg border border-slate-100 bg-white object-contain" />
@@ -123,15 +170,15 @@ export default function SearchBox() {
                 ))}
               </ul>
               <button type="button" onMouseDown={(e) => { e.preventDefault(); seeAll() }} className="block w-full border-t border-slate-100 px-4 py-2.5 text-left text-sm font-semibold text-navy hover:bg-navy-50">
-                See all {total} {total === 1 ? 'result' : 'results'} for “{term}”
+                {t(total === 1 ? 'See all {n} result for “{term}”' : 'See all {n} results for “{term}”', { n: total, term })}
               </button>
             </>
           ) : (
             <div className="px-4 py-4 text-sm">
-              <p className="font-semibold text-navy">No match for “{term}” on the site</p>
-              <p className="mt-0.5 text-slate-600">We supply it anyway. Add it to your list and we will get it for you.</p>
+              <p className="font-semibold text-navy">{t('No match for “{term}” on the site', { term })}</p>
+              <p className="mt-0.5 text-slate-600">{t('We supply it anyway. Add it to your list and we will get it for you.')}</p>
               <Link to="/bulk-quote" className="mt-3 inline-flex items-center gap-1.5 rounded-lg bg-brand px-3.5 py-2 text-sm font-semibold text-white hover:bg-brand-600">
-                <ClipboardList size={16} /> Send your list
+                <ClipboardList size={16} /> {t('Send your list')}
               </Link>
             </div>
           )}

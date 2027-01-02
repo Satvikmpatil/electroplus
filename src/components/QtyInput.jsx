@@ -1,9 +1,11 @@
 import { useEffect, useState } from 'react'
+import { useLang } from '../i18n/LanguageContext'
 
 // Plain number box: type the quantity you want.
 // - default: the value updates as you type (used on product cards, so "Add to Cart" adds what you typed)
 // - apply: shows an "Update" button and only changes the value when you press it or hit Enter (cart, bulk list)
 export default function QtyInput({ value, onChange, min = 1, max = 99999, apply = false, width = 'w-24' }) {
+  const { t } = useLang()
   const [draft, setDraft] = useState(String(value))
   useEffect(() => setDraft(String(value)), [value])
 
@@ -25,19 +27,19 @@ export default function QtyInput({ value, onChange, min = 1, max = 99999, apply 
   return (
     <div className="flex items-center gap-2">
       <input
-        aria-label="Quantity"
+        aria-label={t('Quantity')}
         value={draft}
         onChange={type}
         onFocus={(e) => e.target.select()}
         onBlur={() => !apply && commit()}
         onKeyDown={(e) => e.key === 'Enter' && (apply ? commit() : e.currentTarget.blur())}
         inputMode="numeric"
-        placeholder="Qty"
+        placeholder={t('Qty')}
         className={`${width} rounded-lg border border-slate-300 bg-white px-3 py-2 text-center text-sm font-semibold outline-none focus:border-navy focus:ring-2 focus:ring-navy-100`}
       />
       {changed && (
         <button type="button" onClick={() => commit()} className="rounded-lg bg-navy px-3 py-2 text-xs font-bold text-white hover:bg-navy-700">
-          Update
+          {t('Update')}
         </button>
       )}
     </div>
