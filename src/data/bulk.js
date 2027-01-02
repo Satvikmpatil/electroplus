@@ -7,8 +7,11 @@ export const CITIES = [
 ]
 
 export const QUOTE_HOURS = 4
-// Placeholder business number (same as the footer's WhatsApp link) until the real one is set.
-export const WHATSAPP = '911800000000'
+// Business numbers. Chat links open the first one; both are shown in the footer.
+export const PHONES = ['8660775634', '7026029095']
+export const WHATSAPP = `91${PHONES[0]}`
+// 8660775634 -> 86607 75634
+export const formatPhone = (p) => `${p.slice(0, 5)} ${p.slice(5)}`
 export const whatsappLink = (text) => `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(text)}`
 
 // What happens after a customer sends a list: shown on the bulk page, its success screen and the home page.
@@ -25,7 +28,11 @@ export const UNITS = ['pcs', 'coils', 'metres', 'boxes', 'sets']
 // Files a customer may send: spreadsheets, documents, and photos of a handwritten list.
 export const FILE_TYPES = ['xlsx', 'xls', 'csv', 'pdf', 'doc', 'docx', 'txt', 'jpg', 'jpeg', 'png', 'webp', 'heic']
 export const MAX_FILES = 5
-export const MAX_MB = 10
+// Files are emailed, so they must be small. Photos are shrunk before sending and may be
+// larger when picked; Excel, PDF and Word files are sent as they are.
+export const MAX_MB = 10 // photos
+export const MAX_DOC_MB = 3 // Excel, PDF, Word, CSV, text
+const PHOTO_TYPES = ['jpg', 'jpeg', 'png', 'webp', 'heic']
 const ext = (name) => name.split('.').pop().toLowerCase()
 
 // Adds incoming files to the current ones; returns the new list and any problems to show.
@@ -34,7 +41,8 @@ export function checkFiles(current, incoming) {
   const problems = []
   for (const f of incoming) {
     if (!FILE_TYPES.includes(ext(f.name))) { problems.push(`${f.name}: send Excel, CSV, PDF, Word or a photo`); continue }
-    if (f.size > MAX_MB * 1024 * 1024) { problems.push(`${f.name}: larger than ${MAX_MB} MB`); continue }
+    const limit = PHOTO_TYPES.includes(ext(f.name)) ? MAX_MB : MAX_DOC_MB
+    if (f.size > limit * 1024 * 1024) { problems.push(`${f.name} is larger than ${limit} MB. Send it to us on WhatsApp instead`); continue }
     if (next.some((x) => x.name === f.name && x.size === f.size)) continue
     if (next.length >= MAX_FILES) { problems.push(`You can send up to ${MAX_FILES} files`); break }
     next.push(f)

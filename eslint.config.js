@@ -35,4 +35,6 @@ export default [
       ],
     },
   },
+  // Server-side code (Vercel function, Vite config) runs in Node.
+  { files: ['api/**/*.js', 'vite.config.js'], languageOptions: { globals: globals.node } },
 ]

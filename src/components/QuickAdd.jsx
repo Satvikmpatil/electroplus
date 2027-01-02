@@ -63,9 +63,9 @@ export default function QuickAdd({ p, initial = {}, onClose }) {
 
         <div className="border-t border-slate-200 p-4">
           {added.length > 0 && (
-            <div className="mb-3 rounded-lg bg-brand-50 p-3 text-sm text-navy">
+            <div className="mb-3 rounded-lg bg-green-50 p-3 text-sm text-green-800">
               {added.map((a, i) => <p key={i} className="flex items-center gap-1.5"><Check size={15} className="shrink-0" /> Added {a}</p>)}
-              <p className="mt-1 text-xs text-brand-dark">Need another size or colour? Change the options and add again.</p>
+              <p className="mt-1 text-xs text-green-700">Need another size or colour? Change the options and add again.</p>
             </div>
           )}
           <div className="flex items-center gap-3">

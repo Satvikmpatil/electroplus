@@ -1,8 +1,8 @@
 import { Link } from 'react-router-dom'
 import { Phone, Mail, MessageCircle, MapPin, Clock, ShieldCheck, FileText, Headphones } from 'lucide-react'
 import Logo from './Logo'
+import { PHONES, formatPhone, whatsappLink } from '../data/bulk'
 
-// Contact details below are placeholders. Replace with real ones before launch.
 const shop = [
   ['Home', '/products?category=home'],
   ['Industry', '/products?category=industry'],
@@ -33,10 +33,10 @@ export default function Footer() {
           <p className="mt-4 text-sm">Shop • Plan • Install • Maintain.</p>
           <p className="mt-2 max-w-xs text-sm">Genuine wholesale electricals, delivered straight from verified wholesalers to North Karnataka.</p>
           <a
-            href="https://wa.me/911800000000?text=Hi%20SocketKart"
+            href={whatsappLink('Hi SocketKart, I need a quotation for electrical items.')}
             target="_blank"
             rel="noreferrer"
-            className="mt-5 inline-flex items-center gap-2 rounded-lg bg-brand px-4 py-2 text-sm font-semibold text-white hover:bg-brand-600"
+            className="mt-5 inline-flex items-center gap-2 rounded-lg bg-green-600 px-4 py-2 text-sm font-semibold text-white hover:bg-green-700"
           >
             <MessageCircle size={16} /> WhatsApp Support (24/7)
           </a>
@@ -55,8 +55,14 @@ export default function Footer() {
         <div>
           <h3 className={heading}>Connect</h3>
           <ul className="space-y-3 text-sm">
-            <li className="flex items-center gap-2"><Phone size={16} className="text-brand-light" /> Toll-Free: 1800-102-3940</li>
-            <li className="flex items-center gap-2"><Mail size={16} className="text-brand-light" /> support@electroplus.in</li>
+            {PHONES.map((p) => (
+              <li key={p} className="flex items-center gap-2">
+                <Phone size={16} className="text-brand-light" />
+                <a href={`tel:+91${p}`} className="hover:text-brand-light">+91 {formatPhone(p)}</a>
+                <a href={`https://wa.me/91${p}`} target="_blank" rel="noreferrer" className="text-xs font-semibold text-green-400 hover:underline">WhatsApp</a>
+              </li>
+            ))}
+            <li className="flex items-center gap-2"><Mail size={16} className="text-brand-light" /> <a href="mailto:socketkart@gmail.com" className="hover:text-brand-light">socketkart@gmail.com</a></li>
             <li className="flex items-center gap-2"><Clock size={16} className="text-brand-light" /> Support 24/7, Orders 8 AM to 9 PM</li>
             <li className="flex items-start gap-2"><MapPin size={16} className="mt-0.5 shrink-0 text-brand-light" /> Hubballi, Karnataka</li>
           </ul>

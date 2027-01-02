@@ -2,12 +2,13 @@ import { useEffect, useRef, useState } from 'react'
 import { useLocation } from 'react-router-dom'
 import {
   UploadCloud, Camera, FileText, FileImage, FileSpreadsheet, File as FileIcon, X, CheckCircle2, StickyNote,
-  ShoppingCart, Building2, Phone, Mail, MapPin, CalendarDays, MessageCircle, Clock, Send,
+  ShoppingCart, Building2, Phone, Mail, MapPin, CalendarDays, MessageCircle, Clock, Send, Loader2,
 } from 'lucide-react'
 import { useAuth } from '../context/AuthContext'
+import { sendOrderEmail } from '../data/sendOrder'
 import { useCart } from '../context/CartContext'
 import { onRequest, inr, unitPrice } from '../data/products'
-import { BULK_STEPS as NEXT, FILE_TYPES, MAX_FILES, MAX_MB, QUOTE_HOURS, checkFiles, loadRequests, saveRequests, whatsappLink } from '../data/bulk'
+import { BULK_STEPS as NEXT, FILE_TYPES, MAX_DOC_MB, MAX_FILES, PHONES, QUOTE_HOURS, checkFiles, formatPhone, loadRequests, saveRequests, whatsappLink } from '../data/bulk'
 import QtyInput from '../components/QtyInput'
 
 const ACCEPT = FILE_TYPES.map((e) => `.${e}`).join(',')
@@ -68,6 +69,8 @@ export default function BulkOrder() {
   const [drag, setDrag] = useState(false)
   const [showErrors, setShowErrors] = useState(false)
   const [done, setDone] = useState(null)
+  const [sending, setSending] = useState(false)
+  const [sendError, setSendError] = useState('')
   const [form, setForm] = useState(() => ({
     name: user?.name || '', phone: '', email: '', address: '', pin: '', date: '', notes: '',
     ...pick({ ...Object.fromEntries(SAVED_FIELDS.map((k) => [k, ''])), ...loadSaved() }),
@@ -113,16 +116,17 @@ export default function BulkOrder() {
   // Errors show only after the first submit, then update as the customer fixes each field.
   const errors = showErrors ? check() : {}
 
-  const submit = (e) => {
+  const submit = async (e) => {
     e.preventDefault()
+    if (sending) return
     setShowErrors(true)
+    setSendError('')
     const err = check()
     if (Object.keys(err).length) {
       document.getElementById(err.list ? 'your-list' : 'your-details')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
       return
     }
 
-    // Frontend only: save the request locally. The files themselves are uploaded once the backend exists.
     const ref = 'BQ' + Date.now().toString().slice(-7)
     const items = useCartLines
       ? lines.map((l) => ({ id: l.id, name: prodOf(l.id).name + (l.opt ? ` (${l.opt})` : ''), brand: prodOf(l.id).brand, qty: l.qty, listPrice: unitPrice(prodOf(l.id), l.qty) }))
@@ -131,6 +135,21 @@ export default function BulkOrder() {
       ref, ...form, items,
       files: files.map((f) => ({ name: f.name, size: f.size })),
       status: 'pending', createdAt: new Date().toISOString(),
+    }
+
+    // Email the order (with the uploaded files attached) to the shop. Only show
+    // "List received" once the email has actually gone out.
+    setSending(true)
+    try {
+      await sendOrderEmail({
+        ref, name: form.name.trim(), phone: form.phone, email: form.email.trim(), address: form.address.trim(), pin: form.pin, date: form.date, notes: form.notes.trim(),
+        items: useCartLines ? lines.map((l) => ({ name: prodOf(l.id).name, option: l.opt || '', brand: prodOf(l.id).brand, qty: l.qty })) : [],
+      }, files)
+    } catch (err) {
+      setSendError(err.message)
+      return
+    } finally {
+      setSending(false)
     }
     saveRequests([...loadRequests(), record])
     setDone(record)
@@ -144,7 +163,13 @@ export default function BulkOrder() {
         <div className="text-center">
           <CheckCircle2 size={56} className="mx-auto text-success" />
           <h1 className="mt-4 font-display text-3xl font-extrabold text-navy">List received</h1>
-          <p className="mt-2 text-slate-600">Your reference is <b className="text-navy">{done.ref}</b>. We will send your quotation on WhatsApp to <b className="text-navy">{done.phone}</b>{done.email && <> and by email to <b className="text-navy">{done.email}</b></>}, usually within {QUOTE_HOURS} hours.</p>
+          <p className="mt-2 text-slate-600">Your reference is <b className="text-navy">{done.ref}</b>. Your quotation will reach you on WhatsApp at <b className="text-navy">{done.phone}</b>{done.email && <> and by email at <b className="text-navy">{done.email}</b></>}, usually within {QUOTE_HOURS} hours.</p>
+          <p className="mt-2 text-sm text-slate-500">
+            Questions? Call or WhatsApp us on{' '}
+            {PHONES.map((p, i) => (
+              <span key={p}>{i > 0 && ' or '}<a href={`tel:+91${p}`} className="font-semibold text-navy hover:underline">{formatPhone(p)}</a></span>
+            ))}.
+          </p>
         </div>
         <div className="card mt-8 grid gap-6 p-6 sm:grid-cols-2">
           <div className="text-sm">
@@ -229,7 +254,7 @@ export default function BulkOrder() {
                   >
                     <UploadCloud size={cartIncluded ? 28 : 40} className="text-navy" />
                     <p className="mt-3 font-semibold text-navy">Drop your list here</p>
-                    <p className="mt-1 text-xs text-slate-500">Excel, CSV, PDF, Word or a photo of a handwritten list. Up to {MAX_FILES} files, {MAX_MB} MB each.</p>
+                    <p className="mt-1 text-xs text-slate-500">Excel, CSV, PDF, Word or a photo of a handwritten list. Up to {MAX_FILES} files; Excel, PDF and Word up to {MAX_DOC_MB} MB.</p>
                     <p className="mt-2 text-xs font-medium text-navy">Have a quotation from another shop? Upload it too and we will try to beat it.</p>
                     <div className="mt-4 flex flex-wrap justify-center gap-2">
                       <button type="button" onClick={() => fileRef.current?.click()} className="btn-navy px-5 py-2.5 text-sm"><UploadCloud size={16} /> Choose file</button>
@@ -297,7 +322,15 @@ export default function BulkOrder() {
             </div>
           </section>
 
-          <button className="btn-primary w-full py-3.5 text-lg lg:hidden"><Send size={18} /> Send list for quotation</button>
+          <div className="space-y-3 lg:hidden">
+            {sendError && (
+            <div role="alert" className="rounded-lg bg-red-50 p-3 text-sm text-red-700">
+              <p>{sendError}</p>
+              <a href={whatsappLink('Hi SocketKart, I want a quotation for my material list.')} target="_blank" rel="noreferrer" className="mt-1.5 inline-flex items-center gap-1 font-semibold text-success hover:underline"><MessageCircle size={15} /> Send on WhatsApp</a>
+            </div>
+          )}
+            <button disabled={sending} className="btn-primary w-full py-3.5 text-lg disabled:opacity-70">{sending ? <><Loader2 size={18} className="animate-spin" /> Sending…</> : <><Send size={18} /> Send list for quotation</>}</button>
+          </div>
         </div>
 
         <aside className="space-y-4 lg:sticky lg:top-24 lg:h-fit">
@@ -307,7 +340,15 @@ export default function BulkOrder() {
               <li className="flex justify-between"><span className="text-slate-600">Files and photos</span><b className="text-navy">{files.length}</b></li>
               {cartItems.length > 0 && <li className="flex justify-between"><span className="text-slate-600">Cart items</span><b className="text-navy">{cartCount}</b></li>}
             </ul>
-            <button className="btn-primary mt-4 hidden w-full py-3 lg:flex"><Send size={17} /> Send list for quotation</button>
+            <div className="mt-4 hidden space-y-3 lg:block">
+              {sendError && (
+              <div role="alert" className="rounded-lg bg-red-50 p-3 text-sm text-red-700">
+                <p>{sendError}</p>
+                <a href={whatsappLink('Hi SocketKart, I want a quotation for my material list.')} target="_blank" rel="noreferrer" className="mt-1.5 inline-flex items-center gap-1 font-semibold text-success hover:underline"><MessageCircle size={15} /> Send on WhatsApp</a>
+              </div>
+            )}
+              <button disabled={sending} className="btn-primary flex w-full py-3 disabled:opacity-70">{sending ? <><Loader2 size={18} className="animate-spin" /> Sending…</> : <><Send size={18} /> Send list for quotation</>}</button>
+            </div>
             <p className="mt-2 flex items-center gap-1.5 text-xs text-slate-500"><Clock size={13} /> Quotation in {QUOTE_HOURS} hours, no payment now</p>
           </div>
           <div className="card p-5">
